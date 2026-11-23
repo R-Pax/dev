@@ -183,6 +183,12 @@ in {
   # Enable system programs
   programs.zsh.enable = true;
 
+  # Enable Docker virtualisation
+  virtualisation.docker.enable = true;
+
+  # Add the docker user to groups
+  users.users.pax.extraGroups = [ "docker" ];
+
   # Install system applications.
   environment.systemPackages = with pkgs; [
     git
@@ -190,6 +196,7 @@ in {
     neovim
     zsh
     tmux
+    docker
     helium
     vesktop
     fastfetch
