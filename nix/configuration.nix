@@ -196,6 +196,7 @@ in {
     neovim
     zsh
     tmux
+    ffmpeg
     docker
     helium
     vesktop
