@@ -26,6 +26,7 @@ files and copy them to their expected locations.
 ```
 cd ~/Documents
 git clone https://github.com/R-Pax/dev
+cd dev
 sudo bash macOS.sh/arch.sh
 ```
 
