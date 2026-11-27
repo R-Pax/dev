@@ -91,6 +91,7 @@ let
   '';
   helium = pkgs.callPackage ./applications/helium.nix { };
   vesktop = pkgs.callPackage ./applications/vesktop.nix { };
+  signal = pkgs.callPackage ./applications/signal.nix { };
 
 in {
   nixpkgs.hostPlatform = "aarch64-linux";
@@ -199,6 +200,7 @@ in {
     ffmpeg
     docker
     helium
+    signal
     vesktop
     fastfetch
     waybar
