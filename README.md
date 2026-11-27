@@ -14,15 +14,13 @@ sudo bash macOS.sh/arch.sh
 
 ## nixOS 
 
-From macOS 27 on an M4 Mac mini:
+1. From macOS 27 on an M4 Mac mini:
 
-1.
 ```
 curl -fsSL https://install.gravitylinux.org | sh
 ```
 
-2. 
-From fedora, 
+2. From fedora, 
 ```
 git clone https://github.com/R-Pax/NixOS-Installer 
 cd NixOS-Installer
@@ -33,8 +31,7 @@ cd NixOS-Installer
 sudo bash install-nixos-m4.sh
 ```
 
-4.
-From nixOS
+4. From nixOS
 ```
 git clone https://github.com/R-Pax/dev
 cd dev
