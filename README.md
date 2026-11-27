@@ -2,6 +2,23 @@
 
 This repo includes a reproducible config for macOS, arch (very alpha) & nixOS (wip).
 
+# Structure
+
+## macOS & Arch
+
+Every config file lives under the arch, macOS or nix folders.
+The bash scripts will download the programs from the respective package manager and then
+symlink the files to their expected destination.
+
+## nix 
+
+Configuration.nix has every program package listed, including some non-official
+packages such as vesktop.nix and helium.nix. 
+
+nix's configuration files (not program configs) live under dev/nix, the program 
+configs live under dev/nix/home/conf, dev/nix/home/link.nix will grab those 
+files and copy them to their expected locations.
+
 # Setting the configs up
 
 ## macOS & Arch
