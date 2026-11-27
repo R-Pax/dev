@@ -43,7 +43,7 @@ git clone https://github.com/R-Pax/NixOS-Installer
 cd NixOS-Installer
 ```
 
-3.
+3. !!! You will need to update the disk UUID for this to work
 ```
 sudo bash install-nixos-m4.sh
 ```
