@@ -24,5 +24,10 @@
         ${./conf/hypr/hyprland.lua} \
         "$HOME/.config/hypr/hyprland.lua"
     '';
+  home.activation.copyHyprpaperConfig =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      $DRY_RUN_CMD install -D -m 644 \
+        ${./conf/hypr/hyprpaper.conf} \
+        "$HOME/.config/hypr/hyprpaper.conf"
+    '';
 }
-
