@@ -23,19 +23,10 @@ hl.config({
 
 -- Layout
 hl.config({
-    general = {
-        gaps_in = 0,
-        gaps_out = 0,
-        border_size = 0,
-        layout = "dwindle",
-    },
-})
-
-hl.config({
   general = {
     gaps_in          = 3,
     gaps_out         = 10,
-    border_size = 1,
+    border_size      = 1,
     col = {
         active_border = "rgb(363636)",
         inactive_border = "rgb(262626)",
