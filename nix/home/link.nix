@@ -1,13 +1,18 @@
-
 { lib, ... }:
 
 {
   xdg.configFile = {
     "ghostty/config.ghostty" = {
-        source = ./conf/ghostty/config.ghostty; 
-        force = true;
+      source = ./conf/ghostty/config.ghostty;
+      force = true;
     };
+
     "tmux/.tmux.conf".source = ./conf/tmux/.tmux.conf;
+
+    "nvim" = {
+      source = ./conf/nvim;
+      recursive = false;
+    };
   };
 
   home.activation.copyHyprlandConfig =
