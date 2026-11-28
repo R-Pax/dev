@@ -14,33 +14,40 @@ keybind = super+n=new_window
 # Cmd+S writes in nvim
 keybind = super+s=text:\x1b[25~
 
-# Catpuccin Mocha palette
 foreground = #cdd6f4
 background = #0d1117
 
 # black
-palette = 0=#45475a
+palette = 0=#333333
+palette = 8=#737373
 
 # red
-palette = 1=#f38ba8
+palette = 1=#ff6166
+palette = 9=#ff8559
 
 # green
-palette = 2=#a6e3a1
+palette = 2=#45d483
+palette = 10=#7ee2a8
 
 # yellow
-palette = 3=#f9e2af
+palette = 3=#f5a524
+palette = 11=#ffc96b
 
 # blue
-palette = 4=#89b4fa
+palette = 4=#52a8ff
+palette = 12=#8ec5ff
 
 # magenta
-palette = 5=#f5c2e7
+palette = 5=#c472fb
+palette = 13=d9a6fd
 
 # cyan
-palette = 6=#94e2d5
+palette = 6=#0ac7b4
+palette = 14=#5fe0d0
 
 # white
-palette = 7=#bac2de
+palette = 7=#d4d4d4
+palette = 15=#ffffff
 
 # tmux settings, ghostty only manages keyboard shortcuts
 
