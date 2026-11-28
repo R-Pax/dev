@@ -190,6 +190,16 @@ in {
   # Add the docker user to groups
   users.users.pax.extraGroups = [ "docker" ];
 
+  # Install Geist Mono Nerd Font
+  fonts.packages = with pkgs; [
+    nerd-fonts.geist-mono
+  ];
+
+  # Make Geist Mono the system-wide default monospace family
+  fonts.fontconfig.defaultFonts.monospace = [
+    "GeistMono Nerd Font Mono"
+  ];
+
   # Install system applications.
   environment.systemPackages = with pkgs; [
     git
