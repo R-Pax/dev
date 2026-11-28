@@ -1,6 +1,7 @@
 { lib, ... }:
 
 {
+  home.file.".zshrc".source = ./conf/zsh/.zshrc;
   xdg.configFile = {
     "ghostty/config.ghostty" = {
       source = ./conf/ghostty/config.ghostty;
