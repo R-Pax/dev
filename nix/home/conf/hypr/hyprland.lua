@@ -43,14 +43,19 @@ hl.window_rule({
 hl.config({
   general = {
     gaps_in          = 3,
-    gaps_out         = 6,
+    gaps_out         = 10,
+    border_size = 1,
+    col = {
+        active_border = "rgb(363636)",
+        inactive_border = "rgb(262626)",
+    },
 
     allow_tearing    = false,
     layout           = "dwindle",
   },
 
   decoration = {
-    rounding         = 4,
+    rounding         = 10,
     rounding_power   = 3,
     active_opacity   = 1.0,
     inactive_opacity = 0.9,
@@ -58,22 +63,22 @@ hl.config({
 
     shadow           = {
       enabled      = true,
-      range        = 8,
+      range        = 18,
       render_power = 3,
-      color        = 0xee1a1a1a,
-      color_inactive = 0x661a1a1a,
+      color        = 0x88000000,
+      color_inactive = 0x55000000,
     },
 
     blur = {
       enabled = true;
-      size = 14;
+      size = 12;
       passes = 3;
       ignore_opacity = true;
       new_optimizations = true;
       noise = 0.01;
       contrast = 0.8;
       brightness = 0.7;
-      vibrancy = 0.4;
+      vibrancy = 0.15;
       vibrancy_darkness = 0.0;
       popups = true;
       xray = true;
