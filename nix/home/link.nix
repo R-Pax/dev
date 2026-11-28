@@ -8,7 +8,7 @@
       force = true;
     };
 
-    "tmux/.tmux.conf".source = ./conf/tmux/.tmux.conf;
+    "tmux/tmux.conf".source = ./conf/tmux/tmux.conf;
     "wofi/config".source = ./conf/wofi/config;
     "wofi/style.css".source = ./conf/wofi/style.css;
 
