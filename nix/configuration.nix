@@ -219,6 +219,7 @@ in {
     slurp
     wl-clipboard
     pavucontrol
+    shairport-sync
     brightnessctl
     hyprpaper
     playerctl
