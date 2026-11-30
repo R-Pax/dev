@@ -6,7 +6,7 @@ This repo includes a reproducible config for macOS, arch (very alpha) & nixOS (w
 
 ## macOS & Arch
 
-Every config file lives under the arch, macOS or nix folders.
+Every config file lives under the arch or macOS directories. 
 The bash scripts will download the programs from the respective package manager and then
 symlink the files to their expected destination.
 
