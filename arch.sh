@@ -1,5 +1,10 @@
 #!/bin/bash 
 
+# Always run as sudo
+if [[ $EUID -ne 0 ]]; then
+  exec sudo bash "$(realpath "${BASH_SOURCE[0]}")" "$@"
+fi
+
 # Create fonts dir
 mkdir -p "$HOME/.local/share/fonts/"
 
@@ -7,10 +12,10 @@ CURRENT_DIR="${CURRENT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/arch" && pwd)}"
 
 # Downloads
 
-sudo dnf copr enable imput/helium 
-sudo dnf copr enable lionheartp/Hyprland fedora-44-aarch64
+dnf copr enable imput/helium 
+dnf copr enable lionheartp/Hyprland fedora-44-aarch64
 
-sudo dnf install -y \
+dnf install -y \
   git \
   zsh \
   tmux \
@@ -81,7 +86,7 @@ for entry in "${COPIES[@]}"; do
 	dest="${entry##*:}"
 	mkdir -p "$(dirname "$dest")"
 
-	sudo cp "$CURRENT_DIR/$src" "$dest"
+	cp "$CURRENT_DIR/$src" "$dest"
 
 	if [ -f "$dest" ]; then
 		echo "OK   $dest (copied)"
@@ -91,7 +96,7 @@ for entry in "${COPIES[@]}"; do
 done
 
 # Enable shairport
-sudo systemctl restart shairport-sync
+systemctl restart shairport-sync
 
 # Set zsh as default shell
 chsh -s /bin/zsh
