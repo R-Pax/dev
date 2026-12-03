@@ -115,7 +115,7 @@ hl.window_rule({
     class = "com.mitchellh.ghostty",
   },
 
-  opacity = "0.9",
+  opacity = "0.85",
 })
 
 
