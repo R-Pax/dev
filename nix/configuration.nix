@@ -111,6 +111,32 @@ in {
   time.timeZone = "Europe/Amsterdam";
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
+  services.avahi.allowInterfaces = [
+    "end0"
+  ];
+  # AirPlay 2 firewall rules (shairport)
+  networking.firewall.interfaces."end0" = {
+    allowedTCPPorts = [
+      3689
+      5000
+      7000
+    ];
+
+    allowedUDPPorts = [
+      319
+      320
+      5353
+    ];
+
+    allowedTCPPortRanges = [
+      { from = 32768; to = 60999; }
+    ];
+
+    allowedUDPPortRanges = [
+      { from = 6000; to = 6009; }
+      { from = 32768; to = 60999; }
+    ];
+  };
 
   # Reuse the working Gravity kernel and its modules.
   boot.kernelPackages = kernelPackages;
@@ -190,6 +216,53 @@ in {
   # Add the docker user to groups
   users.users.pax.extraGroups = [ "docker" ];
 
+  # Shairport
+  services.shairport-sync = {
+    enable = true;
+
+    package = pkgs.shairport-sync.override {
+      enableAirplay2 = true;
+    };
+
+    settings = {
+      general = {
+        name = "nixOS";
+        output_backend = "alsa";
+        interpolation = "soxr";
+        mdns_backend = "avahi";
+        interface = "end0";
+        port = 7000;
+      };
+
+      alsa = {
+        output_device = "plughw:1,0";
+        mixer_device = "hw:1";
+        mixer_control_name = "PCM";
+        output_rate = "auto";
+        output_format = "auto";
+      };
+
+      metadata = {
+        enabled = "yes";
+        include_cover_art = "yes";
+        pipe_name = "/tmp/shairport-sync-metadata";
+      };
+    };
+  };
+
+  # AirPlay 2 timing daemon
+  systemd.services.nqptp = {
+    description = "Network PTP for Shairport Sync";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+
+    serviceConfig = {
+      ExecStart = "${pkgs.nqptp}/bin/nqptp";
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
+  };
+
   # Install Geist Mono Nerd Font
   fonts.packages = with pkgs; [
     nerd-fonts.geist-mono
@@ -219,7 +292,6 @@ in {
     slurp
     wl-clipboard
     pavucontrol
-    shairport-sync
     brightnessctl
     hyprpaper
     playerctl
