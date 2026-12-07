@@ -12,6 +12,8 @@ window {
 }
 
 #input {
+    font-family: "GeistMono Nerd Font Mono";
+    font-size: 24px;
     margin: 4px 4px 10px 4px;
     padding: 10px 12px;
     border: 1px solid #333333;
@@ -25,6 +27,8 @@ window {
 }
 
 #entry {
+    font-family: "GeistMono Nerd Font Mono";
+    font-size: 24px;
     border-radius: 8px;
     color: #ededed;
 }
