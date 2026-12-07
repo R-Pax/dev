@@ -97,12 +97,22 @@ in {
   nixpkgs.hostPlatform = "aarch64-linux";
   system.stateVersion = "26.05";
 
-  # Use the M4-compatible Mesa version from Firn.
+  # Use the M4-compatible Mesa version from Firn, and a current UxPlay release.
   nixpkgs.overlays = [
     (final: prev: {
       mesa = final.callPackage (inputs.firn.outPath + "/pkgs/mesa") {
         mesa = prev.mesa;
       };
+
+      uxplay = prev.uxplay.overrideAttrs (old: {
+        version = "1.73.7";
+        src = prev.fetchFromGitHub {
+          owner = "FDH2";
+          repo = "UxPlay";
+          rev = "v1.73.7";
+          hash = "sha256-S4E2PB8Wgtv5BZ/WVHE0wm1kuhqpyXsV48MI20prZ+I=";
+        };
+      });
     })
   ];
 
@@ -111,21 +121,41 @@ in {
   time.timeZone = "Europe/Amsterdam";
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
-  services.avahi.allowInterfaces = [
-    "end0"
-  ];
-  # AirPlay 2 firewall rules (shairport)
+
+  services.avahi = {
+    enable = true;
+    allowInterfaces = [ "end0" ];
+  };
+
+  # UxPlay defaults
+  environment.etc."uxplayrc".text = ''
+    n nixOS
+    fs
+    p 7102
+  '';
+
+  environment.variables.UXPLAYRC = "/etc/uxplayrc";
+
+  # AirPlay firewall rules
   networking.firewall.interfaces."end0" = {
     allowedTCPPorts = [
       3689
       5000
       7000
+      # UxPlay ports
+      7102
+      7103
+      7104
     ];
 
     allowedUDPPorts = [
       319
       320
       5353
+      # UxPlay uses the same configured port range for UDP.
+      7102
+      7103
+      7104
     ];
 
     allowedTCPPortRanges = [
@@ -226,7 +256,7 @@ in {
 
     settings = {
       general = {
-        name = "nixOS";
+        name = "nixOS Audio";
         output_backend = "alsa";
         interpolation = "soxr";
         mdns_backend = "avahi";
@@ -295,6 +325,7 @@ in {
     brightnessctl
     hyprpaper
     playerctl
+    uxplay
   ];
 
   # Enable flakes and the new Nix command.
@@ -302,10 +333,9 @@ in {
 
   # Avoid waiting for NetworkManager during boot.
   systemd.services.NetworkManager-wait-online.enable = false;
-  
+
   programs.appimage = {
     enable = true;
     binfmt = true;
   };
 }
-
