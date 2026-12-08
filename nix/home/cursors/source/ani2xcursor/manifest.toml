@@ -1,0 +1,77 @@
+# ani2xcursor manifest (role mapping + per-role sizes)
+# Fill in the relative paths (relative to input_dir) for each Windows role.
+# Use the preview images in ani2xcursor/previews/ to decide.
+# Leave empty to skip a role.
+#
+# Roles (Windows role -> common meaning):
+# pointer      = Normal Select (Arrow)
+# help         = Help Select (Question mark)
+# working      = Working in Background (Arrow + Busy)
+# busy         = Busy / Wait (Spinner)
+# precision    = Precision Select (Crosshair)
+# text         = Text Select (I-beam)
+# hand         = Handwriting / Pen (NWPen)
+# unavailable  = Not Allowed / Unavailable (No)
+# vert         = Vertical Resize (SizeNS)
+# horz         = Horizontal Resize (SizeWE)
+# dgn1         = Diagonal Resize 1 (NW-SE, SizeNWSE)
+# dgn2         = Diagonal Resize 2 (NE-SW, SizeNESW)
+# move         = Move / Size All (Fleur)
+# alternate    = Alternate Select (Up Arrow)
+# link         = Link Select (Hand)
+# person       = Person Select (optional)
+# pin          = Pin Select (optional)
+
+[input]
+# Theme name override (optional)
+theme = "macOS"
+# for reference only (do not edit)
+dir = "/home/pax/Documents/dev/nix/home/cursors/source/"
+
+[files]
+# Put relative paths here. Examples:
+# pointer = "Normal.ani"
+# text    = "Text.ani"
+
+pointer     = "Normal.cur" 
+help        = "Help.cur"
+working     = "Working.ani" 
+busy        = "Busy.ani" 
+precision   = "Precision Select.cur" 
+text        = "Text Select.cur" 
+hand        = "Handwriting.cur"
+unavailable = "Unavailable.cur"
+vert        = "Vertical Resize.cur"
+horz        = "Horizontal Resize.cur" 
+dgn1        = "Diagonal Resize 1.cur" 
+dgn2        = "Diagonal Resize 2.cur"
+move        = "Move.cur"
+alternate   = "Alternate.cur"
+link        = "Link.cur" 
+person      = ""
+pin         = ""
+
+[sizes]
+# Optional per-role target size override (comma-separated list).
+# Example: pointer = "48" or pointer = "32, 48"
+# Defaults are filled from the current cursor files when available.
+# Leave empty to keep all sizes from the file.
+
+pointer     = "32"
+help        = "32"
+working     = "32"
+busy        = "32"
+precision   = "32"
+text        = "32"
+hand        = "32"
+unavailable = "32"
+vert        = "32"
+horz        = "32"
+dgn1        = "32"
+dgn2        = "32"
+move        = "32"
+alternate   = "32"
+link        = "32"
+person      = ""
+pin         = ""
+
