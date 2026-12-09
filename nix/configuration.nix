@@ -316,6 +316,7 @@ in {
     signal
     vesktop
     fastfetch
+    python3
     waybar
     wofi
     grim
