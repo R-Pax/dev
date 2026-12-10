@@ -238,7 +238,20 @@ in {
   services.upower.enable = true;
 
   # Enable system programs
-  programs.zsh.enable = true;
+  programs.zsh = {
+      enable = true;
+
+  syntaxHighlighting = {
+    enable = true;
+      styles = {
+        builtin = "fg=3";
+        hashed-command = "fg=3";
+        function = "fg=3";
+        alias = "fg=3";
+        unknown-token = "fg=7";
+      };
+    };
+  };
   programs.nix-ld.enable = true;
 
   # Enable Docker virtualisation
