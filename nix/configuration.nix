@@ -239,6 +239,7 @@ in {
 
   # Enable system programs
   programs.zsh.enable = true;
+  programs.nix-ld.enable = true;
 
   # Enable Docker virtualisation
   virtualisation.docker.enable = true;
@@ -317,6 +318,9 @@ in {
     vesktop
     fastfetch
     python3
+    cargo
+    rustc
+    gcc
     waybar
     wofi
     grim
