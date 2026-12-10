@@ -43,6 +43,8 @@ curl -fsSL https://install.gravitylinux.org | sh
 git clone https://github.com/R-Pax/NixOS-Installer 
 cd NixOS-Installer
 ```
+_This repo is private while I work on it, it's just here so that every
+"dependency" is listed for installation._
 
 3. !!! You will need to update the disk UUID for this to work
 ```
