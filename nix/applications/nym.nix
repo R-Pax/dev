@@ -74,7 +74,7 @@ let
     mixnet = {
       # Lower loop-cover delay means more frequent loop-cover packets.
       # Nym's named rates are 200 ms (base), 40 ms (5x), 20 ms (10x), 10 ms (20x)
-      loopCoverStreamAverageDelayMs = 200;
+      loopCoverStreamAverageDelayMs = 20;
 
       # Average per-mixnode delay. Higher values increase latency
       averagePacketDelayMs = 15;
