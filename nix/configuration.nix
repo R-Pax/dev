@@ -94,6 +94,8 @@ let
   signal = pkgs.callPackage ./applications/signal.nix { };
 
 in {
+  imports = [ ./applications/nym.nix ];
+
   nixpkgs.hostPlatform = "aarch64-linux";
   system.stateVersion = "26.05";
 
