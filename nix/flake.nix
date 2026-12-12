@@ -28,12 +28,13 @@
         modules = [
           ./configuration.nix
           ./user.nix
-	  ./filesystems.nix
+	      ./filesystems.nix
           home-manager.nixosModules.default
 
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+	        home-manager.backupFileExtension = "backup";
             home-manager.users.pax = import ./home;
           }
         ];
