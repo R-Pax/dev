@@ -1,6 +1,6 @@
 
 {
-  description = "NixOS on M4 Mac mini using the Gravity 16K kernel";
+  description = "nixOS on M4 Mac mini using the Gravity 16K kernel";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -28,6 +28,7 @@
         modules = [
           ./configuration.nix
           ./user.nix
+	  ./filesystems.nix
           home-manager.nixosModules.default
 
           {
