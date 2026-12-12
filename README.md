@@ -47,6 +47,18 @@ sudo bash ./nix/install.sh
 ```
 
 3. From nixOS
+You'll need to either log in to your nym account: 
+```
+nym-vpnc account set "passwd passwd passwd"
+```
+or disable it if you're not a nym user:
+``` 
+nym-vpnc auto-connect set off
+nym-vpnc disconnect
+nym-vpnc status
+```
+
+After you can build the flake with:
 ```
 sudo nixos-rebuild switch --flake ./Documents/dev/nix#nixos-m4
 ```
