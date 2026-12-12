@@ -29,5 +29,6 @@
       $DRY_RUN_CMD install -D -m 644 \
         ${./conf/hypr/hyprpaper.conf} \
         "$HOME/.config/hypr/hyprpaper.conf"
+        $DRY_RUN_CMD install -D -m 644 ${./conf/hypr/catalina.jpg} "$HOME/.config/hypr/catalina.jpg"
     '';
 }
