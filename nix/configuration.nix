@@ -127,6 +127,10 @@ in {
   services.avahi = {
     enable = true;
     allowInterfaces = [ "end0" ];
+    publish = {
+        enable = true;
+        userServices = true;
+    };
   };
 
   # UxPlay defaults
@@ -210,6 +214,8 @@ in {
   security.polkit.enable = true;
 
   # Enable audio services.
+  # alsa.enable provides the ALSA "default" device that forwards to PipeWire,
+  # which Shairport Sync below relies on.
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -245,39 +251,53 @@ in {
   # Add the docker user to groups
   users.users.pax.extraGroups = [ "docker" ];
 
-  # Shairport
-  services.shairport-sync = {
-    enable = true;
+  # Shairport 
+  #
+  # On the latest Gravity 543 kernel, opening the Mac mini sound card directly through
+  # ALSA (hw:/plughw:) fails with "Operation not permitted". PipeWire can drive
+  # the card, so shairport plays through the ALSA "default" device, which
+  # PipeWire provides. That device only exists inside the user's session, so
+  # this runs as a user service (it starts when pax logs in) instead of the
+  # system-wide services.shairport-sync module
+  services.shairport-sync.enable = false;
 
-    package = pkgs.shairport-sync.override {
-      enableAirplay2 = true;
+  systemd.user.services.shairport-sync =
+    let
+      shairportConf = pkgs.writeText "shairport-sync.conf" ''
+        general = {
+          name = "nixOS Audio";
+          output_backend = "alsa";
+          interpolation = "soxr";
+          mdns_backend = "avahi";
+          interface = "end0";
+          port = 7000;
+        };
+
+        alsa = {
+          output_device = "default";
+        };
+
+        metadata = {
+          enabled = "yes";
+          include_cover_art = "yes";
+          pipe_name = "/tmp/shairport-sync-metadata";
+        };
+      '';
+
+      shairportPackage = pkgs.shairport-sync.override {
+        enableAirplay2 = true;
+      };
+    in {
+      description = "Shairport Sync (AirPlay 2) through PipeWire";
+      wantedBy = [ "default.target" ];
+      after = [ "pipewire.service" "wireplumber.service" ];
+
+      serviceConfig = {
+        ExecStart = "${shairportPackage}/bin/shairport-sync -c ${shairportConf}";
+        Restart = "on-failure";
+        RestartSec = "5s";
+      };
     };
-
-    settings = {
-      general = {
-        name = "nixOS Audio";
-        output_backend = "alsa";
-        interpolation = "soxr";
-        mdns_backend = "avahi";
-        interface = "end0";
-        port = 7000;
-      };
-
-      alsa = {
-        output_device = "plughw:1,0";
-        mixer_device = "hw:1";
-        mixer_control_name = "PCM";
-        output_rate = "auto";
-        output_format = "auto";
-      };
-
-      metadata = {
-        enabled = "yes";
-        include_cover_art = "yes";
-        pipe_name = "/tmp/shairport-sync-metadata";
-      };
-    };
-  };
 
   # AirPlay 2 timing daemon
   systemd.services.nqptp = {
@@ -326,6 +346,7 @@ in {
     slurp
     wl-clipboard
     pavucontrol
+    alsa-utils
     brightnessctl
     hyprpaper
     playerctl
