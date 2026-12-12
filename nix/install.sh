@@ -35,11 +35,11 @@ fi
 # These are hardcoded, edit them before running the installer,
 # I have found no better way of doing this. 
 
-ROOT_UUID="fcd7ff92-9073-4a20-9ccd-f4289ac9a785"
-BOOT_UUID="715f0598-a3cd-4fcc-8367-98d3efddb690"
-ESP_UUID="AB31-1218"
+ROOT_UUID="74dd8c4d-8038-45f4-a855-8598999a3a3e"
+BOOT_UUID="795b2aac-0027-4227-b20b-78428deadfd8"
+ESP_UUID="0BDF-EDDB"
 ROOT_SUBVOL="nixos"
-KVER="7.3.0-520.gravity.fc44.aarch64+16k"
+KVER="7.3.0-543.gravity.fc44.aarch64+16k"
 BACKUP="/boot/nixos-m4-backup-$(date +%Y%m%d-%H%M%S)"
 ASSETS="$SCRIPT_DIR/assets"
 TARGET="/mnt"
