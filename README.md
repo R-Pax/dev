@@ -25,7 +25,7 @@ files and copy them to their expected locations.
 
 ```
 cd ~/Documents
-git clone https://github.com/R-Pax/dev
+git clone https://codeberg.org/R-Pax/dev
 cd dev
 sudo bash macOS.sh/arch.sh
 ```
@@ -38,23 +38,16 @@ sudo bash macOS.sh/arch.sh
 curl -fsSL https://install.gravitylinux.org | sh
 ```
 
-2. From fedora, 
+2. From Fedora:
+!!! You will need to update the disk UUID @lines 38 & 39 for this to work
 ```
-git clone https://github.com/R-Pax/NixOS-Installer 
-cd NixOS-Installer
-```
-_This repo is private while I work on it, it's just here so that every
-"dependency" is listed for installation._
-
-3. !!! You will need to update the disk UUID for this to work
-```
-sudo bash install-nixos-m4.sh
-```
-
-4. From nixOS
-```
-git clone https://github.com/R-Pax/dev
+git clone https://codeberg.org/R-Pax/dev
 cd dev
+sudo bash ./nix/install.sh
+```
+
+3. From nixOS
+```
 sudo nixos-rebuild switch --flake ./Documents/dev/nix#nixos-m4
 ```
 
