@@ -167,11 +167,12 @@ rm -rf "$FWTMP"
 
 log "Writing the persistent nixOS account configuration"
 cat > "$SCRIPT_DIR/user.nix" <<EOF_USER
-{ ... }:
+{ pkgs, ... }:
 {
   users.mutableUsers = true;
   users.groups."$USER_NAME".gid = $USER_GID;
   users.users."$USER_NAME" = {
+    shell = pkgs.zsh;
     isNormalUser = true;
     uid = $USER_UID;
     group = "$USER_NAME";
