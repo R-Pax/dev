@@ -183,6 +183,28 @@ cat > "$SCRIPT_DIR/user.nix" <<EOF_USER
 }
 EOF_USER
 
+# Write UUIDs to filesystems.nix
+log "Writing the filesystem configuration"
+cat > "$SCRIPT_DIR/filesystems.nix" <<EOF_FS
+{ ... }:
+{
+  fileSystems."/" = {
+    device = "/dev/disk/by-uuid/$ROOT_UUID";
+    fsType = "btrfs";
+    options = [ "subvol=$ROOT_SUBVOL" "compress=zstd:1" ];
+  };
+  fileSystems."/home" = {
+    device = "/dev/disk/by-uuid/$ROOT_UUID";
+    fsType = "btrfs";
+    options = [ "subvol=home" "compress=zstd:1" ];
+  };
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/$BOOT_UUID";
+    fsType = "ext4";
+  };
+}
+EOF_FS
+
 # Check the source kernel assets before any changes to the Btrfs filesystem.
 log "Locking Nixpkgs 26.05 and checking the custom kernel interface"
 "$NIX_BIN" --extra-experimental-features 'nix-command flakes' flake lock "$SCRIPT_DIR"
@@ -266,7 +288,7 @@ cat >> /boot/grub2/grub.cfg <<EOF_GRUB
 menuentry 'nixOS 26.05 — Apple M4 Mac mini (Gravity kernel)' --id 'nixos-m4' {
     search --no-floppy --fs-uuid --set=boot $BOOT_UUID
     set root=\$boot
-    linux /nixos-m4/Image root=UUID=$ROOT_UUID rootfstype=btrfs rootflags=subvol=$ROOT_SUBVOL,compress=zstd:1 rw rootwait init=$TOPLEVEL/init $KERNEL_PARAMS loglevel=7 rd.systemd.show_status=true systemd.show_status=true
+    linux /nixos-m4/Image root=UUID=$ROOT_UUID rootfstype=btrfs rootflags=subvol=$ROOT_SUBVOL,compress=zstd:1 rw rootwait init=$TOPLEVEL/init $KERNEL_PARAMS rd.systemd.show_status=true systemd.show_status=true
     initrd /nixos-m4/initrd
 }
 EOF_GRUB

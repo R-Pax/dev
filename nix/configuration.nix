@@ -196,23 +196,6 @@ in {
   boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = false;
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
-    fsType = "btrfs";
-    options = [ "subvol=nixos" "compress=zstd:1" ];
-  };
-
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
-    fsType = "btrfs";
-    options = [ "subvol=home" "compress=zstd:1" ];
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
-    fsType = "ext4";
-  };
-
   # Enable graphics and the Hyprland desktop.
   hardware.graphics.enable = true;
   services.xserver.enable = true;
