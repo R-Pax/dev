@@ -9,6 +9,18 @@ pkgs.appimageTools.wrapType2 {
     hash = "sha256-9/jArZmnMD2/YTVJiGutGqiOfzgESbgWeS0hAmf1tpE=";
   };
 
+  extraInstallCommands = ''
+    mkdir -p $out/share/applications
+    cat > $out/share/applications/vesktop.desktop <<EOF
+    [Desktop Entry]
+    Name=Vesktop
+    Exec=vesktop %U
+    Icon=vesktop
+    Type=Application
+    Categories=Network;InstantMessaging;Chat;
+    EOF
+  '';
+
   meta = {
     description = "Vesktop Discord client";
     homepage = "https://github.com/Vencord/Vesktop";
