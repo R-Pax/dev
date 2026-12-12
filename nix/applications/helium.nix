@@ -12,6 +12,19 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
+  extraInstallCommands = ''
+    mkdir -p $out/share/applications
+    cat > $out/share/applications/${pname}.desktop <<EOF
+    [Desktop Entry]
+    Name=Helium
+    Exec=${pname} %U
+    Icon=helium
+    Type=Application
+    Categories=Network;WebBrowser;
+    MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+    EOF
+  '';
+
   meta = {
     description = "Helium web browser";
     homepage = "https://helium.computer/";
