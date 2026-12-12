@@ -244,7 +244,11 @@ cp -a /boot/grub2/grub.cfg "$BACKUP/grub.cfg"
 install -m 0644 "$(readlink -f "$TOPLEVEL/kernel")" /boot/nixos-m4/Image
 install -m 0644 "$(readlink -f "$TOPLEVEL/initrd")" /boot/nixos-m4/initrd
 install -m 0644 "$ASSETS/dtb/apple/t8132-j773g.dtb" /boot/nixos-m4/t8132-j773g.dtb
-KERNEL_PARAMS="$(tr '\n' ' ' < "$TOPLEVEL/kernel-params" 2>/dev/null || true)"
+
+# Reuse Gravity's own hardware arguments (idle=nop, arm64.nowfxt, ...), minus
+# the ones that identify the Fedora root or are cosmetic.
+GRAVITY_PARAMS="$(tr ' ' '\n' </proc/cmdline | grep -vE '^(BOOT_IMAGE|root|rootflags|rootfstype|initrd|rhgb|quiet|ro|rw)(=|$)' | tr '\n' ' ')"
+KERNEL_PARAMS="$GRAVITY_PARAMS $KERNEL_PARAMS"
 
 # Fedora GRUB 2.12's BLS parser ignores a BLS 'devicetree' key. Use a
 # native GRUB menuentry so the J773g DTB is passed explicitly to the kernel.
