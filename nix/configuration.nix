@@ -1,7 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  kernelRelease = "7.3.0-520.gravity.fc44.aarch64+16k";
+  kernelRelease = "7.3.0-543.gravity.fc44.aarch64+16k";
 
   # Read the configuration of the prebuilt Gravity kernel.
   kernelConfigLines = lib.splitString "\n" (builtins.readFile ./assets/kernel.config);
@@ -197,19 +197,19 @@ in {
   boot.loader.efi.canTouchEfiVariables = false;
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/fcd7ff92-9073-4a20-9ccd-f4289ac9a785";
+    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
     fsType = "btrfs";
     options = [ "subvol=nixos" "compress=zstd:1" ];
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/fcd7ff92-9073-4a20-9ccd-f4289ac9a785";
+    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
     fsType = "btrfs";
     options = [ "subvol=home" "compress=zstd:1" ];
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/715f0598-a3cd-4fcc-8367-98d3efddb690";
+    device = "/dev/disk/by-uuid/795b2aac-0027-4227-b20b-78428deadfd8";
     fsType = "ext4";
   };
 
