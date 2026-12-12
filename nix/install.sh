@@ -202,10 +202,15 @@ TOP_MOUNT="/run/nixos-m4-btrfs-top"
 mkdir -p "$TOP_MOUNT"
 mount -t btrfs -o subvolid=5 "UUID=$ROOT_UUID" "$TOP_MOUNT"
 MOUNTED+=("$TOP_MOUNT")
+
 if [[ -e "$TOP_MOUNT/$ROOT_SUBVOL" ]]; then
-  die "Btrfs path '$ROOT_SUBVOL' already exists. Refusing to reuse or overwrite it."
+  # The checks above already guarantee /boot/nixos-m4 and the GRUB entry do
+  # not exist, so this subvolume was never armed to boot: an unfinished run.
+  warn "Btrfs subvolume '$ROOT_SUBVOL' exists from an unfinished earlier run (it was never made bootable). Reusing it."
+else
+  btrfs subvolume create "$TOP_MOUNT/$ROOT_SUBVOL"
 fi
-btrfs subvolume create "$TOP_MOUNT/$ROOT_SUBVOL"
+
 umount "$TOP_MOUNT"
 MOUNTED=()
 
@@ -223,8 +228,12 @@ log "Installing nixOS into /dev/disk/by-uuid/$ROOT_UUID (subvol=$ROOT_SUBVOL)"
   --command nixos-install --root "$TARGET" --flake "$SCRIPT_DIR#nixos-m4" --no-root-passwd
 
 log "Setting the login password for $USER_NAME"
+# passwd is a setuid wrapper on nixOS and wrappers only exist in a booted
+# system, so call shadow's real binary from the installed closure instead.
+SHADOW_PASSWD="$("$NIX_BIN" --extra-experimental-features 'nix-command flakes' eval --raw "$SCRIPT_DIR#nixosConfigurations.nixos-m4.pkgs.shadow")/bin/passwd"
+[[ -x "$TARGET$SHADOW_PASSWD" ]] || die "shadow's passwd is missing from the installed system ($SHADOW_PASSWD)"
 "$NIX_BIN" --extra-experimental-features 'nix-command flakes' shell "$SCRIPT_DIR#nixos-install-tools" \
-  --command nixos-enter --root "$TARGET" -c "passwd $USER_NAME"
+  --command nixos-enter --root "$TARGET" -c "$SHADOW_PASSWD $USER_NAME"
 
 log "Staging nixOS kernel, initrd and M4 device tree on the existing /boot"
 mkdir -p "$BACKUP" /boot/nixos-m4
