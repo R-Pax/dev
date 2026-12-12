@@ -105,9 +105,22 @@ grep -q 'blscfg' /boot/grub2/grub.cfg || die "Current GRUB configuration does no
 grep -q 'menuentry.*nixos-m4' /boot/grub2/grub.cfg && die "A nixOS M4 GRUB menu entry already exists. Inspect it before retrying."
 command -v grub2-script-check >/dev/null 2>&1 || die "grub2-script-check is required to validate the new GRUB menu entry."
 
-for opt in ARM64_16K_PAGES BLK_DEV_INITRD DEVTMPFS DEVTMPFS_MOUNT EFI EFI_STUB EFI_ZBOOT OF KERNEL_ZSTD NVME_CORE BLK_DEV_NVME NVME_APPLE APPLE_MAILBOX APPLE_SART BTRFS_FS EXT4_FS RD_ZSTD DRM DRM_ASAHI; do
-  grep -qx "CONFIG_${opt}=y" "$KERNEL_CONFIG" || die "The running kernel config does not have CONFIG_${opt}=y. Cannot safely make this initrd."
+# Needed to mount root before any module can load: must be built in.
+for opt in ARM64_16K_PAGES BLK_DEV_INITRD DEVTMPFS DEVTMPFS_MOUNT EFI EFI_STUB EFI_ZBOOT OF KERNEL_ZSTD NVME_CORE BLK_DEV_NVME NVME_APPLE APPLE_MAILBOX APPLE_SART BTRFS_FS EXT4_FS RD_ZSTD; do
+  grep -qx "CONFIG_${opt}=y" "$KERNEL_CONFIG" \
+    || die "The running kernel config needs CONFIG_${opt}=y (found: $(grep -E "^(# )?CONFIG_${opt}[= ]" "$KERNEL_CONFIG" || echo 'not present')). Cannot safely make this initrd."
 done
+
+# !!! TEMP
+# Graphics get ignored for the initial install since they are
+# not mandatory.
+if grep -qE '^CONFIG_DRM_ASAHI=(y|m)$' "$KERNEL_CONFIG"; then
+  log "Kernel config has the Asahi GPU driver (DRM_ASAHI)"
+elif compgen -G '/dev/dri/renderD*' >/dev/null; then
+  warn "CONFIG_DRM_ASAHI is not in $KERNEL_CONFIG, but the running kernel exposes a GPU render node, so a GPU driver is active under another option name. Related options: $(grep -iE '^CONFIG_DRM_(ASAHI|APPLE|AGX)' "$KERNEL_CONFIG" | tr '\n' ' ')"
+else
+  warn "No Asahi GPU driver in $KERNEL_CONFIG and no /dev/dri render node. nixOS will boot without GPU acceleration."
+fi
 
 # Use POSIX df output. Gravity's df does not implement GNU --output or -B options.
 # With -P, each filesystem is represented by one line; -k makes the available
