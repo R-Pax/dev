@@ -306,6 +306,7 @@ in {
   environment.systemPackages = with pkgs; [
     git
     ghostty
+    kitty
     neovim
     zsh
     tmux
