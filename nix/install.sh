@@ -266,8 +266,6 @@ cat >> /boot/grub2/grub.cfg <<EOF_GRUB
 menuentry 'nixOS 26.05 — Apple M4 Mac mini (Gravity kernel)' --id 'nixos-m4' {
     search --no-floppy --fs-uuid --set=boot $BOOT_UUID
     set root=\$boot
-    insmod fdt
-    devicetree /nixos-m4/t8132-j773g.dtb
     linux /nixos-m4/Image root=UUID=$ROOT_UUID rootfstype=btrfs rootflags=subvol=$ROOT_SUBVOL,compress=zstd:1 rw rootwait init=$TOPLEVEL/init $KERNEL_PARAMS
     initrd /nixos-m4/initrd
 }
