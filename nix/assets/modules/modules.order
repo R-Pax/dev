@@ -379,7 +379,6 @@ kernel/drivers/leds/leds-mlxreg.ko
 kernel/drivers/leds/leds-pca9532.ko
 kernel/drivers/leds/leds-pca963x.ko
 kernel/drivers/leds/leds-pca995x.ko
-kernel/drivers/leds/leds-pwm.ko
 kernel/drivers/leds/leds-qnap-mcu.ko
 kernel/drivers/leds/leds-regulator.ko
 kernel/drivers/leds/leds-st1202.ko
@@ -481,6 +480,7 @@ kernel/drivers/dma/fsl-edma.ko
 kernel/drivers/dma/fsl-qdma.ko
 kernel/drivers/dma/pl330.ko
 kernel/drivers/soc/apple/aop.ko
+kernel/drivers/soc/apple/aop_second_host.ko
 kernel/drivers/soc/apple/sep.ko
 kernel/drivers/soc/nuvoton/wpcm450-soc.ko
 kernel/drivers/soc/qcom/mdt_loader.ko
@@ -796,6 +796,7 @@ kernel/drivers/gpu/drm/sitronix/st7920.ko
 kernel/drivers/gpu/drm/solomon/ssd130x.ko
 kernel/drivers/gpu/drm/solomon/ssd130x-i2c.ko
 kernel/drivers/gpu/drm/solomon/ssd130x-spi.ko
+kernel/drivers/gpu/drm/drm_gpuvm.ko
 kernel/drivers/gpu/drm/drm_buddy.ko
 kernel/drivers/gpu/drm/drm_ttm_helper.ko
 kernel/drivers/gpu/drm/drm_mipi_dbi.ko
@@ -1427,6 +1428,7 @@ kernel/drivers/net/wireless/mediatek/mt76/mt7996/mt7996e.ko
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925e.ko
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925u.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7932/mt7932e.ko
 kernel/drivers/net/wireless/nxp/nxpwifi/nxpwifi.ko
 kernel/drivers/net/wireless/nxp/nxpwifi/nxpwifi_sdio.ko
 kernel/drivers/net/wireless/quantenna/qtnfmac/qtnfmac.ko
@@ -1534,6 +1536,7 @@ kernel/drivers/net/wireless/ti/wl18xx/wl18xx.ko
 kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko
 kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko
 kernel/drivers/net/wireless/virtual/virt_wifi.ko
+kernel/drivers/net/wireless/apple/centauri/centauri.ko
 kernel/drivers/net/mctp/mctp-serial.ko
 kernel/drivers/net/mctp/mctp-i3c.ko
 kernel/drivers/net/mctp/mctp-usb.ko
@@ -2449,6 +2452,7 @@ kernel/drivers/media/common/cx2341x.ko
 kernel/drivers/media/common/tveeprom.ko
 kernel/drivers/media/platform/apple/isp/apple-isp.ko
 kernel/drivers/media/platform/apple/avd/apple-avd.ko
+kernel/drivers/media/platform/apple/ave/apple-ave.ko
 kernel/drivers/media/platform/arm/mali-c55/mali-c55.ko
 kernel/drivers/media/platform/cadence/cdns-csi2rx.ko
 kernel/drivers/media/platform/cadence/cdns-csi2tx.ko
@@ -3459,12 +3463,12 @@ kernel/drivers/nvmem/nvmem-rmem.ko
 kernel/drivers/nvmem/nvmem_qcom-spmi-sdam.ko
 kernel/drivers/nvmem/nvmem_u-boot-env.ko
 kernel/drivers/mux/mux-adg792a.ko
-kernel/drivers/mux/mux-apple-display-crossbar.ko
 kernel/drivers/mux/mux-gpio.ko
 kernel/drivers/mux/mux-mmio.ko
 kernel/drivers/interconnect/icc-kunit.ko
 kernel/drivers/accel/ethosu/ethosu.ko
 kernel/drivers/accel/qaic/qaic.ko
+kernel/drivers/accel/ane/apple_ane.ko
 kernel/drivers/cdx/controller/cdx-controller.ko
 kernel/drivers/dpll/zl3073x/zl3073x.ko
 kernel/drivers/dpll/zl3073x/zl3073x_i2c.ko
@@ -4376,7 +4380,6 @@ kernel/sound/soc/generic/snd-soc-simple-card.ko
 kernel/sound/soc/generic/snd-soc-audio-graph-card.ko
 kernel/sound/soc/generic/snd-soc-audio-graph-card2.ko
 kernel/sound/soc/generic/snd-soc-audio-graph-card2-custom-sample.ko
-kernel/sound/soc/apple/t8132/snd-j713-headphones.ko
 kernel/sound/soc/apple/snd-soc-aop.ko
 kernel/sound/soc/apple/snd-soc-macaudio.ko
 kernel/sound/soc/adi/snd-soc-adi-axi-i2s.ko

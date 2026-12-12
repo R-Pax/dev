@@ -277,7 +277,6 @@ kernel/drivers/leds/leds-mlxreg.ko.xz:
 kernel/drivers/leds/leds-pca9532.ko.xz:
 kernel/drivers/leds/leds-pca963x.ko.xz: kernel/drivers/leds/led-class-multicolor.ko.xz
 kernel/drivers/leds/leds-pca995x.ko.xz:
-kernel/drivers/leds/leds-pwm.ko.xz:
 kernel/drivers/leds/leds-qnap-mcu.ko.xz: kernel/drivers/mfd/qnap-mcu.ko.xz
 kernel/drivers/leds/leds-regulator.ko.xz:
 kernel/drivers/leds/leds-st1202.ko.xz:
@@ -372,7 +371,8 @@ kernel/drivers/dma/dw-edma/dw-edma-pcie.ko.xz: kernel/drivers/dma/dw-edma/dw-edm
 kernel/drivers/dma/fsl-edma.ko.xz:
 kernel/drivers/dma/fsl-qdma.ko.xz:
 kernel/drivers/dma/pl330.ko.xz:
-kernel/drivers/soc/apple/aop.ko.xz:
+kernel/drivers/soc/apple/aop.ko.xz: kernel/drivers/soc/apple/aop_second_host.ko.xz
+kernel/drivers/soc/apple/aop_second_host.ko.xz:
 kernel/drivers/soc/apple/sep.ko.xz:
 kernel/drivers/soc/nuvoton/wpcm450-soc.ko.xz:
 kernel/drivers/soc/qcom/mdt_loader.ko.xz:
@@ -661,6 +661,7 @@ kernel/drivers/gpu/drm/sitronix/st7920.ko.xz:
 kernel/drivers/gpu/drm/solomon/ssd130x.ko.xz:
 kernel/drivers/gpu/drm/solomon/ssd130x-i2c.ko.xz: kernel/drivers/gpu/drm/solomon/ssd130x.ko.xz
 kernel/drivers/gpu/drm/solomon/ssd130x-spi.ko.xz: kernel/drivers/gpu/drm/solomon/ssd130x.ko.xz
+kernel/drivers/gpu/drm/drm_gpuvm.ko.xz:
 kernel/drivers/gpu/drm/drm_buddy.ko.xz:
 kernel/drivers/gpu/drm/drm_ttm_helper.ko.xz: kernel/drivers/gpu/drm/ttm/ttm.ko.xz
 kernel/drivers/gpu/drm/drm_mipi_dbi.ko.xz:
@@ -678,7 +679,7 @@ kernel/drivers/gpu/drm/adp/adpdrm.ko.xz: kernel/drivers/gpu/drm/display/drm_disp
 kernel/drivers/gpu/drm/adp/adpdrm-mipi.ko.xz:
 kernel/drivers/gpu/drm/tidss/tidss.ko.xz: kernel/drivers/gpu/drm/display/drm_display_helper.ko.xz kernel/drivers/media/cec/core/cec.ko.xz
 kernel/drivers/gpu/drm/hyperv/hyperv_drm.ko.xz: kernel/drivers/hv/hv_vmbus.ko.xz
-kernel/drivers/gpu/drm/imagination/powervr.ko.xz:
+kernel/drivers/gpu/drm/imagination/powervr.ko.xz: kernel/drivers/gpu/drm/drm_gpuvm.ko.xz
 kernel/drivers/base/regmap/regmap-ram.ko.xz:
 kernel/drivers/base/regmap/regmap-raw-ram.ko.xz:
 kernel/drivers/base/regmap/regmap-slimbus.ko.xz: kernel/drivers/slimbus/slimbus.ko.xz
@@ -1278,6 +1279,7 @@ kernel/drivers/net/wireless/mediatek/mt76/mt7996/mt7996e.ko.xz: kernel/drivers/n
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko.xz: kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925e.ko.xz: kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925u.ko.xz: kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt792x-usb.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76-usb.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+kernel/drivers/net/wireless/mediatek/mt76/mt7932/mt7932e.ko.xz: kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko.xz kernel/drivers/net/wireless/mediatek/mt76/mt76.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/nxp/nxpwifi/nxpwifi.ko.xz: kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
 kernel/drivers/net/wireless/nxp/nxpwifi/nxpwifi_sdio.ko.xz: kernel/drivers/net/wireless/nxp/nxpwifi/nxpwifi.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/drivers/mmc/core/mmc_core.ko.xz kernel/net/rfkill/rfkill.ko.xz
 kernel/drivers/net/wireless/quantenna/qtnfmac/qtnfmac.ko.xz: kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
@@ -1384,6 +1386,7 @@ kernel/drivers/net/wireless/ti/wl1251/wl1251_sdio.ko.xz: kernel/drivers/net/wire
 kernel/drivers/net/wireless/ti/wl18xx/wl18xx.ko.xz: kernel/drivers/net/wireless/ti/wlcore/wlcore.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko.xz: kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/virtual/virt_wifi.ko.xz: kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
+kernel/drivers/net/wireless/apple/centauri/centauri.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
 kernel/drivers/net/mctp/mctp-serial.ko.xz:
 kernel/drivers/net/mctp/mctp-i3c.ko.xz: kernel/drivers/i3c/i3c.ko.xz
 kernel/drivers/net/mctp/mctp-usb.ko.xz: kernel/drivers/net/mctp/mctp-usblib.ko.xz
@@ -2295,6 +2298,7 @@ kernel/drivers/media/common/cx2341x.ko.xz: kernel/drivers/media/v4l2-core/videod
 kernel/drivers/media/common/tveeprom.ko.xz:
 kernel/drivers/media/platform/apple/isp/apple-isp.ko.xz: kernel/drivers/media/common/videobuf2/videobuf2-dma-sg.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-memops.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-common.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
 kernel/drivers/media/platform/apple/avd/apple-avd.ko.xz: kernel/drivers/media/v4l2-core/v4l2-vp9.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-dma-contig.ko.xz kernel/drivers/media/v4l2-core/v4l2-h264.ko.xz kernel/drivers/media/v4l2-core/v4l2-mem2mem.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-memops.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-common.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
+kernel/drivers/media/platform/apple/ave/apple-ave.ko.xz: kernel/drivers/media/v4l2-core/v4l2-mem2mem.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-memops.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-common.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
 kernel/drivers/media/platform/arm/mali-c55/mali-c55.ko.xz: kernel/drivers/media/v4l2-core/v4l2-isp.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-dma-contig.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-memops.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko.xz kernel/drivers/media/common/videobuf2/videobuf2-common.ko.xz kernel/drivers/media/v4l2-core/v4l2-async.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
 kernel/drivers/media/platform/cadence/cdns-csi2rx.ko.xz: kernel/drivers/media/v4l2-core/v4l2-fwnode.ko.xz kernel/drivers/media/v4l2-core/v4l2-async.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
 kernel/drivers/media/platform/cadence/cdns-csi2tx.ko.xz: kernel/drivers/media/v4l2-core/v4l2-fwnode.ko.xz kernel/drivers/media/v4l2-core/v4l2-async.ko.xz kernel/drivers/media/v4l2-core/videodev.ko.xz kernel/drivers/media/mc/mc.ko.xz
@@ -3296,11 +3300,11 @@ kernel/drivers/nvmem/nvmem-rmem.ko.xz:
 kernel/drivers/nvmem/nvmem_qcom-spmi-sdam.ko.xz:
 kernel/drivers/nvmem/nvmem_u-boot-env.ko.xz: kernel/drivers/nvmem/layouts/u-boot-env.ko.xz kernel/drivers/mtd/mtd.ko.xz
 kernel/drivers/mux/mux-adg792a.ko.xz:
-kernel/drivers/mux/mux-apple-display-crossbar.ko.xz:
 kernel/drivers/mux/mux-gpio.ko.xz:
 kernel/drivers/mux/mux-mmio.ko.xz:
 kernel/drivers/accel/ethosu/ethosu.ko.xz:
 kernel/drivers/accel/qaic/qaic.ko.xz: kernel/drivers/bus/mhi/host/mhi.ko.xz
+kernel/drivers/accel/ane/apple_ane.ko.xz:
 kernel/drivers/cdx/controller/cdx-controller.ko.xz: kernel/drivers/rpmsg/rpmsg_core.ko.xz
 kernel/drivers/dpll/zl3073x/zl3073x.ko.xz:
 kernel/drivers/dpll/zl3073x/zl3073x_i2c.ko.xz: kernel/drivers/dpll/zl3073x/zl3073x.ko.xz
@@ -4202,9 +4206,8 @@ kernel/sound/soc/generic/snd-soc-simple-card.ko.xz: kernel/sound/soc/generic/snd
 kernel/sound/soc/generic/snd-soc-audio-graph-card.ko.xz: kernel/sound/soc/generic/snd-soc-simple-card-utils.ko.xz
 kernel/sound/soc/generic/snd-soc-audio-graph-card2.ko.xz: kernel/sound/soc/generic/snd-soc-simple-card-utils.ko.xz
 kernel/sound/soc/generic/snd-soc-audio-graph-card2-custom-sample.ko.xz: kernel/sound/soc/generic/snd-soc-audio-graph-card2.ko.xz kernel/sound/soc/generic/snd-soc-simple-card-utils.ko.xz
-kernel/sound/soc/apple/t8132/snd-j713-headphones.ko.xz:
 kernel/sound/soc/apple/snd-soc-aop.ko.xz:
-kernel/sound/soc/apple/snd-soc-macaudio.ko.xz:
+kernel/sound/soc/apple/snd-soc-macaudio.ko.xz: kernel/sound/soc/apple/snd-soc-aop.ko.xz
 kernel/sound/soc/adi/snd-soc-adi-axi-i2s.ko.xz:
 kernel/sound/soc/adi/snd-soc-adi-axi-spdif.ko.xz:
 kernel/sound/soc/atmel/snd-soc-mikroe-proto.ko.xz:

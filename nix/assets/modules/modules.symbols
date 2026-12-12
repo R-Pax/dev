@@ -270,6 +270,7 @@ alias symbol:objagg_hints_get objagg
 alias symbol:tms9914_set_holdoff_mode tms9914
 alias symbol:ath12k_hal_encode_tlv32_hdr ath12k
 alias symbol:mt76_connac_mcu_update_arp_filter mt76_connac_lib
+alias symbol:mt792x_connac2_mac_wtbl_update mt792x_lib
 alias symbol:roce_del_all_netdev_gids ib_core
 alias symbol:rtw_bf_remove_bfee_su rtw88_core
 alias symbol:ath10k_warn ath10k_core
@@ -280,6 +281,7 @@ alias symbol:v4l2_m2m_streamon v4l2_mem2mem
 alias symbol:SERIAL_NXP_SC16IS7XX sc16is7xx
 alias symbol:ath12k_wow_op_resume ath12k
 alias symbol:cs35l56_cal_set_status_get snd_soc_cs35l56_shared
+alias symbol:drm_gpuva_unlink drm_gpuvm
 alias symbol:get_vaddr_frames videobuf2_common
 alias symbol:hnae3_unregister_client hnae3
 alias symbol:macvlan_dellink macvlan
@@ -366,6 +368,7 @@ alias symbol:smscore_unregister_client smsmdtv
 alias symbol:v4l2_ctrl_poll videodev
 alias symbol:adxl314_writable_regs_table adxl313_core
 alias symbol:ath12k_mlo_mcast_update_tx_link_address ath12k
+alias symbol:drm_gpuva_remove drm_gpuvm
 alias symbol:mlx5_core_modify_hca_vport_context mlx5_core
 alias symbol:rtw_debug_mask rtw88_core
 alias symbol:snd_ac97_update snd_ac97_codec
@@ -377,7 +380,6 @@ alias symbol:snd_i2c_readbytes snd_i2c
 alias symbol:aw88395_dev_load_acf_check snd_soc_aw88395_lib
 alias symbol:ife_alloc_meta_u16 act_ife
 alias symbol:libeth_xskfq_create libeth_xdp
-alias symbol:mt7932_fullmac_tx_purge mt7921_common
 alias symbol:nec7210_update_status_nolock nec7210
 alias symbol:nfs_rmdir nfs
 alias symbol:otx2_mbox_init rvu_mbox
@@ -457,6 +459,7 @@ alias symbol:virtio_transport_notify_send_init vmw_vsock_virtio_transport_common
 alias symbol:ahci_platform_disable_clks libahci_platform
 alias symbol:ath_hw_setbssidmask ath
 alias symbol:cfg80211_get_station cfg80211
+alias symbol:drm_gpuvm_sm_map_exec_lock drm_gpuvm
 alias symbol:get_nfs_open_context nfs
 alias symbol:sigmadsp_reset snd_soc_sigmadsp
 alias symbol:st_sensors_trigger_handler st_sensors
@@ -592,6 +595,7 @@ alias symbol:wx_read_ee_hostif_buffer libwx
 alias symbol:cfg80211_get_ies_channel_number cfg80211
 alias symbol:cros_ec_cmd cros_ec_proto
 alias symbol:dm_tm_unlock dm_persistent_data
+alias symbol:drm_gpuvm_interval_empty drm_gpuvm
 alias symbol:rt5682_aif2_dai_ops snd_soc_rt5682
 alias symbol:rtrs_post_recv_empty rtrs_core
 alias symbol:ufshcd_pltfrm_remove ufshcd_pltfrm
@@ -752,6 +756,7 @@ alias symbol:ib_free_recv_mad ib_core
 alias symbol:led_classdev_flash_register_ext led_class_flash
 alias symbol:oxygen_write32 snd_oxygen_lib
 alias symbol:ufshcd_init ufshcd_core
+alias symbol:apple_aop_second_host_wait aop_second_host
 alias symbol:snd_hdac_ext_stream_assign snd_hda_ext_core
 alias symbol:spi_populate_width_msg scsi_transport_spi
 alias symbol:v4l2_simplify_fraction videodev
@@ -975,8 +980,10 @@ alias symbol:rtrs_clt_put_permit rtrs_client
 alias symbol:rtw89_phy_config_rf_reg_v1 rtw89_core
 alias symbol:vsock_data_ready vsock
 alias symbol:adf_cfg_dev_add intel_qat
+alias symbol:apple_aop_second_host_get aop_second_host
 alias symbol:ath12k_dp_tx_encap_nwifi ath12k
 alias symbol:cs_dsp_adsp2_bus_error cs_dsp
+alias symbol:drm_gpuvm_bo_unmap_ops_create drm_gpuvm
 alias symbol:fcoe_fcf_device_delete libfcoe
 alias symbol:ibdev_notice ib_core
 alias symbol:nci_core_conn_close nci
@@ -1131,6 +1138,7 @@ alias symbol:transport_set_vpd_ident_type target_core_mod
 alias symbol:adis_init adis_lib
 alias symbol:adxl318_chip_info adxl380
 alias symbol:ath9k_hw_puttxbuf ath9k_hw
+alias symbol:drm_gpuvm_exec_lock_array drm_gpuvm
 alias symbol:lowpan_register_netdev 6lowpan
 alias symbol:netfs_prepare_write_failed netfs
 alias symbol:nfs_cb_idr_remove nfs
@@ -1300,6 +1308,7 @@ alias symbol:mtd_ooblayout_ecc mtd
 alias symbol:nfs_clear_verifier_delegated nfs
 alias symbol:rt2800_rt2x00debug rt2800lib
 alias symbol:wl1271_cmd_data_path wlcore
+alias symbol:apple_aop_dai_mute_atomic snd_soc_aop
 alias symbol:ath11k_pci_enable_ce_irqs_except_wake_irq ath11k
 alias symbol:devm_platform_profile_register platform_profile
 alias symbol:libeth_xdp_queue_threshold libeth_xdp
@@ -1541,6 +1550,7 @@ alias symbol:rxrpc_get_server_data_key rxrpc
 alias symbol:xprt_disconnect_done sunrpc
 alias symbol:__SCK__tp_func_mlx5_fs_del_fg mlx5_core
 alias symbol:dm_tm_read_lock dm_persistent_data
+alias symbol:mt792x_connac2_set_stream_he_caps mt792x_lib
 alias symbol:mxl111sf_demod_attach mxl111sf_demod
 alias symbol:rtl8723_phy_reload_mac_registers rtl8723_common
 alias symbol:rxrpc_kernel_send_data rxrpc
@@ -1609,6 +1619,7 @@ alias symbol:transport_deregister_session_configfs target_core_mod
 alias symbol:vmbus_device_unregister hv_vmbus
 alias symbol:adf_gen6_init_vf_mig_ops intel_qat
 alias symbol:dibs_dev_alloc dibs
+alias symbol:drm_gpuvm_exec_lock_range drm_gpuvm
 alias symbol:fc_lport_bsg_request libfc
 alias symbol:mt7615_register_ext_phy mt7615_common
 alias symbol:nand_prog_page_begin_op nand
@@ -1663,7 +1674,6 @@ alias symbol:video_device_pipeline videodev
 alias symbol:drm_dp_get_adjust_tx_ffe_preset drm_display_helper
 alias symbol:ieee80211_get_response_rate cfg80211
 alias symbol:mlxsw_afk_values_add_u32 mlxsw_core
-alias symbol:mt7932_fullmac_quiesce mt7921_common
 alias symbol:rtl_deinit_deferred_work rtlwifi
 alias symbol:ubi_open_volume_path ubi
 alias symbol:ieee80211_rearrange_tpe_psd mac80211
@@ -1941,6 +1951,7 @@ alias symbol:fsg_show_cdrom usb_f_mass_storage
 alias symbol:mtk_phy_write_page mtk_phy_lib
 alias symbol:xfrm6_tunnel_deregister tunnel6
 alias symbol:ath_hw_keysetmac ath
+alias symbol:drm_gpuvm_bo_evict drm_gpuvm
 alias symbol:mlx4_sync_pkey_table mlx4_core
 alias symbol:rpc_find_or_alloc_pipe_dir_object sunrpc
 alias symbol:sdca_add_hid_device snd_soc_sdca
@@ -2004,6 +2015,7 @@ alias symbol:nf_send_reset6 nf_reject_ipv6
 alias symbol:oxygen_pci_shutdown snd_oxygen_lib
 alias symbol:bcm_phy_read_rdb bcm_phy_lib
 alias symbol:ili9806e_probe panel_ilitek_ili9806e_core
+alias symbol:mt792x_mac_link_bss_cleanup mt792x_lib
 alias symbol:mtd_get_unmapped_area mtd
 alias symbol:rtw89_fw_h2c_ba_cam_v1 rtw89_core
 alias symbol:sigmadsp_attach snd_soc_sigmadsp
@@ -2208,6 +2220,7 @@ alias symbol:channel5g_80m rtlwifi
 alias symbol:dsa_tag_8021q_register dsa_core
 alias symbol:ife_get_meta_u16 act_ife
 alias symbol:macsec_netdev_is_offloaded macsec
+alias symbol:mt792x_connac2_mac_fill_rx mt792x_lib
 alias symbol:nf_nat_snmp_hook nf_conntrack_snmp
 alias symbol:otx2vf_set_ethtool_ops rvu_nicpf
 alias symbol:qcom_adc5_avg_samples_from_dt qcom_vadc_common
@@ -2404,6 +2417,7 @@ alias symbol:qcom_scm_hdcp_available qcom_scm
 alias symbol:rtw_coex_power_off_setting rtw88_core
 alias symbol:tee_shm_get_pa tee
 alias symbol:vb2_dma_contig_memops videobuf2_dma_contig
+alias symbol:apple_aop_dai_bind_safety snd_soc_aop
 alias symbol:ath9k_hw_beaconinit ath9k_hw
 alias symbol:ipv6_synproxy_hook nf_synproxy_core
 alias symbol:mtd_ooblayout_find_eccregion mtd
@@ -2478,7 +2492,6 @@ alias symbol:adf_isr_resource_alloc intel_qat
 alias symbol:alcor_read32 alcor_pci
 alias symbol:fdomain_destroy fdomain
 alias symbol:gf128mul_init_64k_bbe gf128mul
-alias symbol:mt76_prepare_device mt76
 alias symbol:__iscsi_complete_pdu libiscsi
 alias symbol:__v4l2_subdev_get_frame_desc_passthrough videodev
 alias symbol:deregister_atm_ioctl atm
@@ -3316,6 +3329,7 @@ alias symbol:adf_gen4_bank_quiesce_coal_timer intel_qat
 alias symbol:ath10k_htt_txrx_compl_task ath10k_core
 alias symbol:cx88_sram_channels cx88xx
 alias symbol:iio_device_alloc industrialio
+alias symbol:mt792x_connac2_mac_sta_poll mt792x_lib
 alias symbol:rsmu_core_exit rsmu_core
 alias symbol:IIO_ADISLIB adis_lib
 alias symbol:brcmf_fwvid_unregister_vendor brcmfmac
@@ -3575,7 +3589,6 @@ alias symbol:__fscache_resize_cookie netfs
 alias symbol:__traceiter_ff_layout_commit_error nfsv4
 alias symbol:btintel_set_diag btintel
 alias symbol:iwl_puncturing_is_allowed_in_bios iwlwifi
-alias symbol:mt7932_mcu_send_message mt7921_common
 alias symbol:rtw89_mac_resume_sch_tx_v1 rtw89_core
 alias symbol:ttm_eu_backoff_reservation ttm
 alias symbol:v4l2_fh_del videodev
@@ -3762,6 +3775,7 @@ alias symbol:ufshcd_opp_config_clks ufshcd_core
 alias symbol:__tracepoint_ff_layout_read_error nfsv4
 alias symbol:dm_btree_insert_notify dm_persistent_data
 alias symbol:drm_dsc_pps_payload_pack drm_display_helper
+alias symbol:drm_gpuva_ops_free drm_gpuvm
 alias symbol:hnae3_release_unload_lock hnae3
 alias symbol:vb2_fop_poll videobuf2_v4l2
 alias symbol:gether_disconnect u_ether
@@ -3903,6 +3917,7 @@ alias symbol:rfkill_soft_blocked rfkill
 alias symbol:ufshcd_mcq_config_mac ufshcd_core
 alias symbol:vkms_config_create vkms
 alias symbol:b53_mdb_add b53_common
+alias symbol:drm_gpuvm_prepare_vm drm_gpuvm
 alias symbol:hci_set_fw_info bluetooth
 alias symbol:max9271_configure_i2c max9271
 alias symbol:transport_deregister_session target_core_mod
@@ -3964,6 +3979,7 @@ alias symbol:rio_query_mport rapidio
 alias symbol:rpc_prepare_reply_pages sunrpc
 alias symbol:xdma_disable_user_irq xdma
 alias symbol:dfl_feature_ioctl_set_irq dfl
+alias symbol:drm_gpuva_find_first drm_gpuvm
 alias symbol:ip6_tnl_change_mtu ip6_tunnel
 alias symbol:mmc_send_status mmc_core
 alias symbol:rtl92c_phy_sw_chnl rtl8192c_common
@@ -4024,6 +4040,7 @@ alias symbol:mt76_queue_tx_complete mt76
 alias symbol:rtw_phy_load_tables rtw88_core
 alias symbol:vsock_remove_bound vsock
 alias symbol:cs35l41_global_enable snd_soc_cs35l41_lib
+alias symbol:drm_gpuva_link drm_gpuvm
 alias symbol:hdac_get_device_id snd_hda_core
 alias symbol:mlx5_eq_get_eqe mlx5_core
 alias symbol:otx2_napi_handler rvu_nicpf
@@ -4120,6 +4137,7 @@ alias symbol:sas_enable_tlr scsi_transport_sas
 alias symbol:usb_function_register libcomposite
 alias symbol:wx_free_isb_resources libwx
 alias symbol:acpi_nfit_ctl nfit
+alias symbol:drm_gpuvm_sm_unmap drm_gpuvm
 alias symbol:iwl_trans_alloc_tx_cmd iwlwifi
 alias symbol:lbtf_add_card libertas_tf
 alias symbol:mxic_ecc_get_pipelined_engine nandcore
@@ -4310,6 +4328,7 @@ alias symbol:qcom_tzmem_pool_free qcom_tzmem
 alias symbol:roccat_common2_sysfs_read hid_roccat_common
 alias symbol:wx_set_rx_mode libwx
 alias symbol:cxl_probe_component_regs cxl_core
+alias symbol:drm_gpuvm_bo_find drm_gpuvm
 alias symbol:ib_free_send_mad ib_core
 alias symbol:ieee80211_tkip_add_iv mac80211
 alias symbol:mlx4_mr_free mlx4_core
@@ -4368,6 +4387,7 @@ alias symbol:wl1271_acx_set_ht_capabilities wlcore
 alias symbol:wwan_port_txoff wwan
 alias symbol:IIO_HONEYWELL_MPRLS0025PA mprls0025pa
 alias symbol:crc7_be crc7
+alias symbol:drm_gpuvm_prepare_range drm_gpuvm
 alias symbol:fsg_ss_bulk_in_comp_desc usb_f_mass_storage
 alias symbol:mlx4_mr_hw_put_mpt mlx4_core
 alias symbol:mtd_ooblayout_set_databytes mtd
@@ -4655,6 +4675,7 @@ alias symbol:sdw_bread_no_pm_unlocked soundwire_bus
 alias symbol:snd_usb_autoresume snd_usb_audio
 alias symbol:ttm_pool_init ttm
 alias symbol:cs_dsp_get_ctl cs_dsp
+alias symbol:drm_gpuva_find drm_gpuvm
 alias symbol:dw_mci_runtime_resume dw_mmc
 alias symbol:gether_setup_name_default u_ether
 alias symbol:libie_rx_pt_lut libie
@@ -4783,6 +4804,7 @@ alias symbol:dp_aux_dp_driver_unregister drm_dp_aux_bus
 alias symbol:musb_writeb musb_hdrc
 alias symbol:__v4l2_subdev_init_finalize videodev
 alias symbol:ceph_get_snap_context libceph
+alias symbol:drm_gpuvm_exec_lock drm_gpuvm
 alias symbol:libeth_xdp_return_buff_bulk libeth_xdp
 alias symbol:mlx4_get_cpu_rmap mlx4_core
 alias symbol:mmc_hsq_init mmc_hsq
@@ -5281,7 +5303,6 @@ alias symbol:cfg80211_is_element_inherited cfg80211
 alias symbol:viai2c_irq_xfer i2c_viai2c_common
 alias symbol:drm_dp_get_adjust_request_voltage drm_display_helper
 alias symbol:fc_rport_flush_queue libfc
-alias symbol:mt7932_fullmac_is_tx mt7921_common
 alias symbol:rt5682_sel_asrc_clk_src snd_soc_rt5682
 alias symbol:v4l2_fh_exit videodev
 alias symbol:vfio_pci_core_iowrite32 vfio_pci_core
@@ -5345,6 +5366,7 @@ alias symbol:snd_rawmidi_kernel_open_nested snd_rawmidi
 alias symbol:wiphy_hrtimer_work_queue cfg80211
 alias symbol:ath11k_core_resume ath11k
 alias symbol:cxl_setup_regs cxl_core
+alias symbol:drm_gpuvm_sm_map drm_gpuvm
 alias symbol:il_connection_init_rx_config iwlegacy
 alias symbol:rdma_restrict_node_type rdma_cm
 alias symbol:rtw8852c_chip_info rtw89_8852c
@@ -5754,6 +5776,7 @@ alias symbol:ieee80211_gtk_rekey_add mac80211
 alias symbol:qcom_tzmem_pool_new qcom_tzmem
 alias symbol:spi_bitbang_setup spi_bitbang
 alias symbol:ceph_osdc_unwatch libceph
+alias symbol:drm_gpuvm_bo_create drm_gpuvm
 alias symbol:nfsacl_encode nfs_acl
 alias symbol:rio_release_inb_mbox rapidio
 alias symbol:vmbus_next_request_id hv_vmbus
@@ -5875,6 +5898,7 @@ alias symbol:cxgb4_reclaim_completed_tx cxgb4
 alias symbol:rdma_query_gid ib_core
 alias symbol:rtw89_pci_ltr_set_v1 rtw89_pci
 alias symbol:virtio_transport_shutdown vmw_vsock_virtio_transport_common
+alias symbol:apple_aop_dai_set_muted snd_soc_aop
 alias symbol:ath12k_mac_hw_ratecode_to_legacy_rate ath12k
 alias symbol:flow_offload_route_init nf_flow_table
 alias symbol:mhi_prepare_for_transfer mhi
@@ -6385,6 +6409,7 @@ alias symbol:ath9k_hw_stop_dma_queue ath9k_hw
 alias symbol:cfg80211_cqm_pktloss_notify cfg80211
 alias symbol:iscsit_add_cmd_to_immediate_queue iscsi_target_mod
 alias symbol:mt7925_mcu_set_deep_sleep mt7925_common
+alias symbol:mt792x_connac2_tx_prepare_skb mt792x_lib
 alias symbol:smc_proto smc
 alias symbol:snd_hdac_regmap_update_raw snd_hda_core
 alias symbol:transport_lookup_cmd_lun target_core_mod
@@ -6914,6 +6939,7 @@ alias symbol:sdhci_uhs2_irq sdhci_uhs2
 alias symbol:em2828X_decoder_vmux em28xx
 alias symbol:ib_dispatch_port_state_event ib_core
 alias symbol:ip_tunnel_siocdevprivate ip_tunnel
+alias symbol:mt792x_connac2_mac_tx_free mt792x_lib
 alias symbol:rtw89_pci_isr_be_v1 rtw89_pci
 alias symbol:adf_heartbeat_dbgfs_add intel_qat
 alias symbol:arm_cspmu_impl_unregister arm_cspmu_module
@@ -7162,6 +7188,7 @@ alias symbol:ieee80211_sta_pspoll mac80211
 alias symbol:mlx4_SET_PORT_fcs_check mlx4_core
 alias symbol:mlx5_cmd_cleanup_async_ctx mlx5_core
 alias symbol:mt7615_led_set_brightness mt7615_common
+alias symbol:mt792x_connac2_mac_add_txs mt792x_lib
 alias symbol:musb_readw musb_hdrc
 alias symbol:nfs_sb_active nfs
 alias symbol:rdma_accept rdma_cm
@@ -7191,6 +7218,7 @@ alias symbol:snd_vx_threaded_irq_handler snd_vx_lib
 alias symbol:uacce_remove uacce
 alias symbol:cma3000_init cma3000_d0x
 alias symbol:cs35l56_wait_control_port_ready snd_soc_cs35l56_shared
+alias symbol:drm_gpuvm_put drm_gpuvm
 alias symbol:nfs4_proc_getdeviceinfo nfsv4
 alias symbol:parman_prio_init parman
 alias symbol:b53_mirror_add b53_common
@@ -7233,6 +7261,7 @@ alias symbol:sas_eh_target_reset_handler libsas
 alias symbol:xdr_encode_netobj sunrpc
 alias symbol:__iwl_crit iwlwifi
 alias symbol:aw88395_dev_stop snd_soc_aw88395_lib
+alias symbol:drm_gpuvm_bo_put_deferred drm_gpuvm
 alias symbol:il_mac_change_interface iwlegacy
 alias symbol:netfs_folioq_free netfs
 alias symbol:psample_group_put psample
@@ -7290,6 +7319,7 @@ alias symbol:mt7925_mcu_set_dbdc mt7925_common
 alias symbol:rio_map_inb_region rapidio
 alias symbol:stb6000_attach stb6000
 alias symbol:__tracepoint_vb2_v4l2_qbuf videodev
+alias symbol:drm_gpuvm_validate drm_gpuvm
 alias symbol:mt76_rx_poll_complete mt76
 alias symbol:rtl92d_fw_free_to_go rtl8192d_common
 alias symbol:arc4_setkey libarc4
@@ -7535,6 +7565,7 @@ alias symbol:il_wr_prph iwlegacy
 alias symbol:nft_parse_register_load nf_tables
 alias symbol:snd_usb_unregister_platform_ops snd_usb_audio
 alias symbol:br_vlan_get_pvid bridge
+alias symbol:drm_gpuva_unlink_defer drm_gpuvm
 alias symbol:mtk_phy_led_hw_ctrl_get mtk_phy_lib
 alias symbol:LIBIE_CP libie_cp
 alias symbol:mlx4_qp_to_ready mlx4_core
@@ -7628,6 +7659,7 @@ alias symbol:vringh_notify_enable_user vringh
 alias symbol:SND_HDA_SCODEC_AW88399 snd_hda_scodec_aw88399
 alias symbol:cfg80211_roamed cfg80211
 alias symbol:coresight_trace_id_put_system_id coresight
+alias symbol:drm_gpuvm_range_valid drm_gpuvm
 alias symbol:iio_backend_data_size_set industrialio_backend
 alias symbol:iscsi_segment_seek_sg libiscsi_tcp
 alias symbol:nci_send_cmd nci
@@ -8028,6 +8060,7 @@ alias symbol:rdma_rw_ctx_post ib_core
 alias symbol:register_mtd_user mtd
 alias symbol:rtw89_btc_ntfy_wl_rfk rtw89_core
 alias symbol:usbnet_manage_power usbnet
+alias symbol:apple_aop_link_pmp aop_second_host
 alias symbol:ceph_msg_data_add_pagelist libceph
 alias symbol:counter_priv counter
 alias symbol:dvb_usb_generic_write dvb_usb
@@ -8412,7 +8445,6 @@ alias symbol:cfg80211_crit_proto_stopped cfg80211
 alias symbol:coresight_trace_id_put_cpu_id_map coresight
 alias symbol:dibusb_dib3000mc_frontend_attach dvb_usb_dibusb_mc_common
 alias symbol:mt76_connac_mcu_set_pm mt76_connac_lib
-alias symbol:mt7932_fullmac_reinit mt7921_common
 alias symbol:nlmclnt_shutdown_rpc_clnt lockd
 alias symbol:otx2_config_pause_frm rvu_nicpf
 alias symbol:pnfs_generic_ds_cinfo_release_lseg nfsv4
@@ -9130,6 +9162,7 @@ alias symbol:target_execute_cmd target_core_mod
 alias symbol:vb2_thread_stop videobuf2_common
 alias symbol:alcor_read8 alcor_pci
 alias symbol:cfg80211_mgmt_tx_status_ext cfg80211
+alias symbol:drm_gpuvm_sm_unmap_exec_lock drm_gpuvm
 alias symbol:hfsplus_strcmp hfsplus
 alias symbol:rpcauth_stringify_acceptor sunrpc
 alias symbol:rpmb_route_frames rpmb_core
@@ -9196,6 +9229,7 @@ alias symbol:drm_connector_hdmi_cec_transmit_attempt_done drm_display_helper
 alias symbol:mt76_csa_finish mt76
 alias symbol:mt76x0_register_device mt76x0_common
 alias symbol:drm_atomic_helper_connector_hdmi_update_audio_infoframe drm_display_helper
+alias symbol:drm_gpuvm_bo_put drm_gpuvm
 alias symbol:iscsi_session_remove libiscsi
 alias symbol:mlx5_qp_debugfs_init mlx5_core
 alias symbol:mmc_card_is_blockaddr mmc_core
@@ -9295,6 +9329,7 @@ alias symbol:virtio_transport_consume_skb_sent vmw_vsock_virtio_transport_common
 alias symbol:wxvf_init_service libwx
 alias symbol:__traceiter_bcache_btree_node_compact bcache
 alias symbol:btbcm_write_pcm_int_params btbcm
+alias symbol:drm_gpuvm_bo_unmap drm_gpuvm
 alias symbol:libie_find_ctlq libie_cp
 alias symbol:mlx4_unregister_mac mlx4_core
 alias symbol:rpc_put_sb_net sunrpc
@@ -9620,6 +9655,7 @@ alias symbol:mt76_connac_mcu_init_download mt76_connac_lib
 alias symbol:pn532_i2c_nfc_alloc pn533
 alias symbol:qmi_handle_release qmi_helpers
 alias symbol:v4l2_subdev_cleanup videodev
+alias symbol:drm_gpuvm_resv_add_fence drm_gpuvm
 alias symbol:fc_exch_mgr_free libfc
 alias symbol:iio_dma_buffer_lock_queue industrialio_buffer_dma
 alias symbol:mii_ethtool_gset mii
@@ -9977,6 +10013,7 @@ alias symbol:ath12k_dp_tx_crypto_icv_len ath12k
 alias symbol:ath12k_mac_op_hw_scan ath12k
 alias symbol:aw88399_dev_set_channel snd_soc_aw88399_lib
 alias symbol:ceph_str_hash_name libceph
+alias symbol:drm_gpuvm_bo_deferred_cleanup drm_gpuvm
 alias symbol:flexcop_pass_dmx_packets b2c2_flexcop
 alias symbol:flow_offload_refresh nf_flow_table
 alias symbol:ip_tunnel_init_net ip_tunnel
@@ -10085,6 +10122,7 @@ alias symbol:nfcmrvl_nci_register_dev nfcmrvl
 alias symbol:rtw89_core_get_ch_dma_v2 rtw89_core
 alias symbol:bcma_core_set_clockmode bcma
 alias symbol:ct_sip_parse_header_uri nf_conntrack_sip
+alias symbol:drm_gpuvm_sm_map_ops_create drm_gpuvm
 alias symbol:iio_backend_debugfs_add industrialio_backend
 alias symbol:mlx5_fc_local_destroy mlx5_core
 alias symbol:v4l2_norm_to_name videodev
@@ -10102,6 +10140,7 @@ alias symbol:tps6594_device_init tps6594_core
 alias symbol:adf_cfg_add_key_value_param intel_qat
 alias symbol:aic3x_probe snd_soc_tlv320aic3x
 alias symbol:dm_cell_visit_release dm_bio_prison
+alias symbol:drm_gpuvm_bo_obtain_locked drm_gpuvm
 alias symbol:ice_xdp_locking_key ice
 alias symbol:mlx5_dm_sw_icm_dealloc mlx5_core
 alias symbol:rpc_init_wait_queue sunrpc
@@ -10136,11 +10175,13 @@ alias symbol:iwl_write_direct32 iwlwifi
 alias symbol:mmc_regulator_set_vqmmc2 mmc_core
 alias symbol:nand_get_large_page_ooblayout nandcore
 alias symbol:drm_dp_stop_crc drm_display_helper
+alias symbol:drm_gpuvm_sm_unmap_ops_create drm_gpuvm
 alias symbol:dsa_devlink_region_destroy dsa_core
 alias symbol:ieee80211_determine_chan_mode mac80211
 alias symbol:mt76x02_update_channel mt76x02_lib
 alias symbol:v4l2_spi_new_subdev videodev
 alias symbol:alc_parse_auto_config snd_hda_codec_realtek_lib
+alias symbol:drm_gpuvm_madvise_ops_create drm_gpuvm
 alias symbol:hda_component_manager_playback_hook snd_hda_scodec_component
 alias symbol:v4l2_i2c_subdev_init videodev
 alias symbol:IIO_FXAS21002C fxas21002c_core
@@ -10523,6 +10564,7 @@ alias symbol:nl80211_send_chandef cfg80211
 alias symbol:ohci_hub_control ohci_hcd
 alias symbol:snd_emu10k1_voice_alloc snd_emu10k1
 alias symbol:brcmf_fil_bsscfg_data_get brcmfmac
+alias symbol:drm_gpuva_map drm_gpuvm
 alias symbol:i3c_dev_request_ibi_locked i3c
 alias symbol:netfs_free_folioq_buffer netfs
 alias symbol:tms9914_request_system_control tms9914
@@ -10871,6 +10913,7 @@ alias symbol:sas_port_mark_backlink scsi_transport_sas
 alias symbol:sunrpc_init_cache_detail sunrpc
 alias symbol:adau1761_regmap_config snd_soc_adau1761
 alias symbol:dm_array_cursor_get_value dm_persistent_data
+alias symbol:drm_gpuvm_bo_obtain_prealloc drm_gpuvm
 alias symbol:hda_component_acpi_device_notify snd_hda_scodec_component
 alias symbol:ib_set_vf_guid ib_core
 alias symbol:ib_umem_odp_alloc_implicit ib_core
@@ -11591,6 +11634,7 @@ alias symbol:nf_ct_seqadj_init nf_conntrack
 alias symbol:st_press_common_probe st_pressure
 alias symbol:cs_dsp_chunk_read cs_dsp
 alias symbol:dm_tm_create_with_sm dm_persistent_data
+alias symbol:mt76_set_channel mt76
 alias symbol:mtd_add_partition mtd
 alias symbol:IIO_SMI330 smi330_core
 alias symbol:hci_cmd_sync_dequeue bluetooth
@@ -11714,6 +11758,7 @@ alias symbol:sdw_bus_exit_clk_stop soundwire_bus
 alias symbol:ttm_bo_unpin ttm
 alias symbol:vfio_pci_core_close_device vfio_pci_core
 alias symbol:vmbus_establish_gpadl_caller_decrypted hv_vmbus
+alias symbol:drm_gpuvm_prepare_objects drm_gpuvm
 alias symbol:il_cmd_queue_free iwlegacy
 alias symbol:iommufd_ctx_from_file iommufd
 alias symbol:nfs_server_remove_lists nfs
@@ -11777,6 +11822,7 @@ alias symbol:pt_iommu_amdv1_read_and_clear_dirty iommu_amdv1
 alias symbol:rpc_run_task sunrpc
 alias symbol:target_complete_cmd_with_length target_core_mod
 alias symbol:cros_usbpd_unregister_notify cros_usbpd_notify
+alias symbol:drm_gpuva_unmap drm_gpuvm
 alias symbol:nf_nat_pptp_hook nf_conntrack_pptp
 alias symbol:rt2x00mac_bss_info_changed rt2x00lib
 alias symbol:snd_hda_gen_mic_autoswitch snd_hda_codec_generic
@@ -11808,7 +11854,6 @@ alias symbol:with_primes prime_numbers
 alias symbol:adf_gen4_init_dc_ops intel_qat
 alias symbol:gpiochip_fwd_gpio_set_config gpio_aggregator
 alias symbol:mt76_unregister_device mt76
-alias symbol:mt7932_fullmac_remove mt7921_common
 alias symbol:snd_ac97_pcm_close snd_ac97_codec
 alias symbol:snd_seq_create_kernel_client snd_seq
 alias symbol:tuners tuner_types
@@ -12197,6 +12242,7 @@ alias symbol:p9_client_stat 9pnet
 alias symbol:to_nfit_uuid nfit
 alias symbol:cxgb4_create_server cxgb4
 alias symbol:rpc_wake_up_next sunrpc
+alias symbol:drm_gpuvm_bo_extobj_add drm_gpuvm
 alias symbol:drm_hdmi_compute_mode_clock drm_display_helper
 alias symbol:ib_umem_dmabuf_revoke_lock ib_core
 alias symbol:media_entity_remove_links mc
@@ -12495,6 +12541,7 @@ alias symbol:rdma_nl_put_driver_string ib_core
 alias symbol:usbnet_skb_return usbnet
 alias symbol:__SCK__tp_func_bcache_gc_copy_collision bcache
 alias symbol:cec_delete_adapter cec
+alias symbol:drm_gpuva_insert drm_gpuvm
 alias symbol:flexcop_dma_control_timer_irq b2c2_flexcop_pci
 alias symbol:nand_subop_get_addr_start_off nand
 alias symbol:nvmet_aen_wq nvmet
@@ -12620,6 +12667,7 @@ alias symbol:mlx4_assign_eq mlx4_core
 alias symbol:mt76_connac2_mac_decode_he_radiotap mt76_connac_lib
 alias symbol:nvmet_req_alloc_sgls nvmet
 alias symbol:bt_info bluetooth
+alias symbol:drm_gpuvm_resv_object_alloc drm_gpuvm
 alias symbol:fc_fc4_deregister_provider libfc
 alias symbol:hci_recv_diag bluetooth
 alias symbol:mlx5_debug_qp_remove mlx5_core
@@ -12703,6 +12751,7 @@ alias symbol:sdca_regmap_volatile snd_soc_sdca
 alias symbol:stmmac_dvr_remove stmmac
 alias symbol:vdpa_set_status vdpa
 alias symbol:bmi270_core_probe bmi270_core
+alias symbol:drm_gpuvm_init drm_gpuvm
 alias symbol:fuse_dev_release fuse
 alias symbol:mhi_register_controller mhi
 alias symbol:nfs_do_submount nfs
@@ -12726,7 +12775,6 @@ alias symbol:dm_btree_lookup dm_persistent_data
 alias symbol:gf128mul_free_64k gf128mul
 alias symbol:ledtrig_backlight_blank ledtrig_backlight
 alias symbol:mt76x2_configure_tx_delay mt76x2_common
-alias symbol:mt7932_mcu_parse_response mt7921_common
 alias symbol:nf_conntrack_free nf_conntrack
 alias symbol:nf_conntrack_max nf_conntrack
 alias symbol:rtw_phy_config_swing_table rtw88_core
@@ -12926,6 +12974,7 @@ alias symbol:nfs_post_op_update_inode nfs
 alias symbol:rtl8723_phy_rf_serial_read rtl8723_common
 alias symbol:usbip_pack_pdu usbip_core
 alias symbol:adt7x10_dev_pm_ops adt7x10
+alias symbol:drm_gpuvm_prefetch_ops_create drm_gpuvm
 alias symbol:iscsi_eh_session_reset libiscsi
 alias symbol:pnfs_alloc_commit_array nfsv4
 alias symbol:rdma_translate_ip ib_core
@@ -13016,7 +13065,6 @@ alias symbol:fat_update_time fat
 alias symbol:imx_usbmisc_init_post usbmisc_imx
 alias symbol:ipu_bridge_parse_ssdb ipu_bridge
 alias symbol:mii_ethtool_get_link_ksettings mii
-alias symbol:mt7932_fullmac_txwi mt7921_common
 alias symbol:ib_process_cq_direct ib_core
 alias symbol:mt792xu_reset_work_cleanup mt792x_usb
 alias symbol:cfg80211_ref_bss cfg80211
@@ -13139,6 +13187,7 @@ alias symbol:sdw_bpt_send_async soundwire_bus
 alias symbol:sdw_stream_add_master soundwire_bus
 alias symbol:b53_br_flags b53_common
 alias symbol:drm_dp_as_sdp_log drm_display_helper
+alias symbol:drm_gpuva_remap drm_gpuvm
 alias symbol:ip_set_get_byname ip_set
 alias symbol:iwl_fw_runtime_init iwlwifi
 alias symbol:mlx4_SYNC_TPT mlx4_core

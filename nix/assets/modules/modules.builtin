@@ -158,6 +158,7 @@ kernel/drivers/gpio/gpio-stmpe.ko
 kernel/drivers/pwm/pwm-apple.ko
 kernel/drivers/pwm/pwm-stmpe.ko
 kernel/drivers/leds/led-class.ko
+kernel/drivers/leds/leds-pwm.ko
 kernel/drivers/pci/pwrctrl/pci-pwrctrl-core.ko
 kernel/drivers/pci/pwrctrl/pci-pwrctrl-generic.ko
 kernel/drivers/pci/hotplug/octep_hp.ko
@@ -200,11 +201,11 @@ kernel/drivers/dma/apple-sio.ko
 kernel/drivers/soc/apple/apple-dockchannel.ko
 kernel/drivers/soc/apple/apple-mailbox.ko
 kernel/drivers/soc/apple/apple-pmgr-misc.ko
+kernel/drivers/soc/apple/pmp.ko
 kernel/drivers/soc/apple/apple-rtkit.ko
 kernel/drivers/soc/apple/apple-rtkit-helper.ko
 kernel/drivers/soc/apple/apple-sart.ko
 kernel/drivers/soc/apple/apple-tunable.ko
-kernel/drivers/soc/apple/pmp.ko
 kernel/drivers/pmdomain/apple/apple-pmp-report.ko
 kernel/drivers/pmdomain/arm/scmi_perf_domain.ko
 kernel/drivers/pmdomain/arm/scmi_pm_domain.ko
@@ -219,6 +220,7 @@ kernel/drivers/regulator/fan53555.ko
 kernel/drivers/regulator/gpio-regulator.ko
 kernel/drivers/regulator/max77620-regulator.ko
 kernel/drivers/regulator/pwm-regulator.ko
+kernel/drivers/reset/reset-apple-smc.ko
 kernel/drivers/reset/reset-apple-cio.ko
 kernel/drivers/reset/reset-scmi.ko
 kernel/drivers/tty/n_null.ko
@@ -260,7 +262,6 @@ kernel/drivers/gpu/buddy.ko
 kernel/drivers/gpu/drm/drm.ko
 kernel/drivers/gpu/drm/drm_panel_orientation_quirks.ko
 kernel/drivers/gpu/drm/drm_exec.ko
-kernel/drivers/gpu/drm/drm_gpuvm.ko
 kernel/drivers/gpu/drm/drm_dma_helper.ko
 kernel/drivers/gpu/drm/drm_shmem_helper.ko
 kernel/drivers/gpu/drm/drm_kms_helper.ko
@@ -269,10 +270,8 @@ kernel/drivers/gpu/drm/clients/drm_client_lib.ko
 kernel/drivers/gpu/drm/scheduler/gpu-sched.ko
 kernel/drivers/gpu/drm/sysfb/drm_sysfb_helper.ko
 kernel/drivers/gpu/drm/sysfb/simpledrm.ko
-kernel/drivers/gpu/drm/asahi/asahi.ko
-kernel/drivers/gpu/drm/asahi/asahi_m4.ko
-kernel/drivers/gpu/drm/asahi/asahi_neo.ko
 kernel/drivers/gpu/drm/apple/appledrm.ko
+kernel/drivers/gpu/drm/gravity/gravity.ko
 kernel/drivers/connector/cn.ko
 kernel/drivers/base/firmware_loader/firmware_class.ko
 kernel/drivers/base/regmap/regmap-i2c.ko
@@ -440,6 +439,7 @@ kernel/drivers/android/binder/rust_binder.ko
 kernel/drivers/nvmem/layouts/fixed-layout.ko
 kernel/drivers/nvmem/apple_nvmem_spmi.ko
 kernel/drivers/mux/mux-core.ko
+kernel/drivers/mux/mux-apple-display-crossbar.ko
 kernel/sound/soundcore.ko
 kernel/sound/core/snd.ko
 kernel/sound/core/snd-timer.ko
@@ -450,11 +450,7 @@ kernel/sound/soc/snd-soc-core.ko
 kernel/sound/soc/codecs/snd-soc-cs42l84.ko
 kernel/sound/soc/codecs/snd-soc-tas2764.ko
 kernel/sound/soc/apple/snd-soc-apple-mca.ko
-kernel/sound/soc/apple/t8132/snd-t8132-speaker.ko
-kernel/sound/soc/apple/neo_secure.ko
-kernel/sound/soc/apple/neo_mic.ko
-kernel/sound/soc/apple/neo_pcm.ko
-kernel/sound/soc/apple/neo_speaker.ko
+kernel/sound/soc/apple/snd-soc-apple-speaker-safety.ko
 kernel/sound/ac97_bus.ko
 kernel/net/core/drop_monitor.ko
 kernel/net/core/selftests.ko

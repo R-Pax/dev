@@ -39,6 +39,7 @@ cdc_ether.ko
 cdc_mbim.ko
 cdc_ncm.ko
 cdc_subset.ko
+centauri.ko
 ch9200.ko
 cw1200_core.ko
 cx82310_eth.ko
@@ -120,7 +121,6 @@ mlxsw_spectrum.ko
 mse102x.ko
 mt76.ko
 mt7601u.ko
-mt7921-common.ko
 mtk_t7xx.ko
 mwl8k.ko
 myri10ge.ko
