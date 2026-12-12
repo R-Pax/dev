@@ -1,10 +1,8 @@
-{ pkgs, ... }:
+{ ... }:
 {
   users.mutableUsers = true;
   users.groups."pax".gid = 1000;
-
   users.users."pax" = {
-    shell = pkgs.zsh;
     isNormalUser = true;
     uid = 1000;
     group = "pax";
