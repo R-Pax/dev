@@ -102,7 +102,8 @@ FIRMWARE_CPIO="/boot/efi/vendorfw/firmware.cpio"
 [[ -s "$FIRMWARE_CPIO" ]] || die "Missing Apple vendor firmware archive $FIRMWARE_CPIO"
 [[ -f /boot/grub2/grub.cfg ]] || die "Missing /boot/grub2/grub.cfg"
 grep -q 'blscfg' /boot/grub2/grub.cfg || die "Current GRUB configuration does not use BLS entries; refusing to edit an unfamiliar GRUB setup."
-grep -q 'menuentry.*nixos-m4' /boot/grub2/grub.cfg && die "A nixOS M4 GRUB menu entry already exists. Inspect it before retrying."
+NIXOS_ENTRY_EXISTS=0
+if grep -q 'menuentry.*nixos-m4' /boot/grub2/grub.cfg; then NIXOS_ENTRY_EXISTS=1; fi
 command -v grub2-script-check >/dev/null 2>&1 || die "grub2-script-check is required to validate the new GRUB menu entry."
 
 # Needed to mount root before any module can load: must be built in.
@@ -196,7 +197,7 @@ TOPLEVEL="$("$NIX_BIN" --extra-experimental-features 'nix-command flakes' eval -
 [[ -e "$TOPLEVEL/initrd" ]] || die "Built system does not expose its initial ramdisk."
 
 log "Creating the separate Btrfs subvolume (existing root and home remain untouched)"
-if [[ -e /boot/nixos-m4 ]]; then die "/boot/nixos-m4 already exists. Inspect or remove it before retrying."; fi
+if [[ -e /boot/nixos-m4 && "$NIXOS_ENTRY_EXISTS" -eq 0 ]]; then die "/boot/nixos-m4 already exists. Inspect or remove it before retrying."; fi
 if mountpoint -q "$TARGET"; then die "$TARGET is already mounted. Unmount it before running this installer."; fi
 TOP_MOUNT="/run/nixos-m4-btrfs-top"
 mkdir -p "$TOP_MOUNT"
@@ -249,6 +250,13 @@ install -m 0644 "$ASSETS/dtb/apple/t8132-j773g.dtb" /boot/nixos-m4/t8132-j773g.d
 # the ones that identify the Fedora root or are cosmetic.
 GRAVITY_PARAMS="$(tr ' ' '\n' </proc/cmdline | grep -vE '^(BOOT_IMAGE|root|rootflags|rootfstype|initrd|rhgb|quiet|ro|rw)(=|$)' | tr '\n' ' ')"
 KERNEL_PARAMS="$GRAVITY_PARAMS $KERNEL_PARAMS"
+
+if [[ "$NIXOS_ENTRY_EXISTS" -eq 1 ]]; then
+  log "Replacing the nixOS boot entry from the previous run"
+  awk '/^menuentry .*--id .nixos-m4./ { skip = 1 } !skip { print } skip && /^}/ { skip = 0 }' /boot/grub2/grub.cfg > /boot/grub2/grub.cfg.new
+  cat /boot/grub2/grub.cfg.new > /boot/grub2/grub.cfg
+  rm -f /boot/grub2/grub.cfg.new
+fi
 
 # Fedora GRUB 2.12's BLS parser ignores a BLS 'devicetree' key. Use a
 # native GRUB menuentry so the J773g DTB is passed explicitly to the kernel.
