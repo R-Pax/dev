@@ -24,8 +24,11 @@
     package = pkgs.runCommand "macos-cursor-theme" {} ''
       mkdir -p $out/share/icons/macOS
 
-      cp -r ${./cursors/macOS}/. \
+      cp -r ${./cursors/macOS/xcursor}/. \
         $out/share/icons/macOS/
+
+      chmod -R u+w $out/share/icons/macOS
+      sed -i '/^Inherits=/d' $out/share/icons/macOS/index.theme
     '';
   };
 }
