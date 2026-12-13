@@ -1,6 +1,6 @@
 # Multi-platform config files
 
-This repo includes a reproducible config for macOS, arch (very alpha) & nixOS (wip).
+This repo includes a reproducible config for macOS, arch (very alpha) & nixOS [wip](./QUIRKS.md).
 
 # Structure
 
