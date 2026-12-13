@@ -55,6 +55,8 @@ keybind = ctrl+t=new_tab
 keybind = super+n=new_window
 keybind = ctrl+w=close_surface
 
+gtk-tabs-location = bottom             
+
 # copy & paste
 keybind = super+c=copy_to_clipboard
 keybind = super+v=paste_from_clipboard
