@@ -65,7 +65,7 @@ let
       bridgeTransport = "auto";
 
       # Use location data when choosing nearby gateways
-      geoLocation = false;
+      geoLocation = true;
 
       # Prefer independent entry/exit gateways 
       gatewayIndependence = true;
@@ -87,7 +87,7 @@ let
       disableRealTrafficPoissonRate = false;
     };
 
-    adBlocking = false;
+    adBlocking = true;
 
     privacy = {
       # Anonymous aggregate network statistics (disabled by default)
