@@ -8,8 +8,7 @@ mux() {
 
     local session="ghostty-$$"
 
-    tmux new-session -d -s "$session" -n ""
-    tmux send-keys -t "$session:1" 'nvim Documents' C-m
+    tmux new-session -d -s "$session" 
 
     exec tmux attach-session -t "$session"
 }
@@ -34,5 +33,3 @@ precmd_functions+=( precmd_vcs_info )
 
 zstyle ':vcs_info:git:*' formats '%b'
 setopt prompt_subst
-
-mux

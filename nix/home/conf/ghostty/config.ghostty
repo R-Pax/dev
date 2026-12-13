@@ -50,20 +50,10 @@ palette = 14=#5fe0d0
 palette = 7=#d4d4d4
 palette = 15=#ffffff
 
-# tmux settings, ghostty only manages keyboard shortcuts
-
-# open new tmux window (tab)
-keybind = ctrl+t=text:\x02c
-
-# close tmux window (tab)
-keybind = ctrl+w=text:\x02&
-
-# cmd k to clear the terminal
-keybind = ctrl+k=text:\x0c
-
-# tmux next/previous window
-keybind = ctrl+tab=text:\x02n
-keybind = ctrl+shift+tab=text:\x02p
+# ghostty panes
+keybind = ctrl+t=new_tab
+keybind = super+n=new_window
+keybind = ctrl+w=close_surface
 
 # copy & paste
 keybind = super+c=copy_to_clipboard
