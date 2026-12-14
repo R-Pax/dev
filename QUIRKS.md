@@ -10,5 +10,5 @@
 - On the radar for a fix soon
 5. Sleeping doesn't work
 - On the radar for a fix soon
-6. Turning the display off for more than 5 minutes makes nixOS shut down but not the computer
-- On the radar for a fix soon (might be harder than expected)
+6. Turning the display off for more than 5 minutes makes nixOS need a restart
+- Currently working on it
