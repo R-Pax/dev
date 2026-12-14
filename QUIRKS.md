@@ -12,5 +12,3 @@
 - On the radar for a fix soon
 6. Turning the display off for more than 5 minutes makes nixOS shut down but not the computer
 - On the radar for a fix soon (might be harder than expected)
-7. Helium fingerprint scrambling does not work
-- I have no idea what's causing this
