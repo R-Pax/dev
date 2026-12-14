@@ -1,3 +1,4 @@
+
 { config, lib, pkgs, inputs, ... }:
 
 let
@@ -243,7 +244,38 @@ in {
       };
     };
   };
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      alsa-lib
+      libGL
+      libpulseaudio
+      stdenv.cc.cc
+      zlib
+      glib
+      nss
+      nspr
+      dbus
+      atk
+      at-spi2-atk
+      cups
+      gtk3
+      pango
+      cairo
+      expat
+      libxkbcommon
+      libX11
+      libXcomposite
+      libXdamage
+      libXext
+      libXfixes
+      libXrandr
+      libxcb
+      libxshmfence
+      wayland
+      wayland-protocols
+    ];
+  };
 
   # Enable Docker virtualisation
   virtualisation.docker.enable = true;
@@ -340,6 +372,7 @@ in {
     cargo
     rustc
     gcc
+    nodejs_24
     waybar
     wofi
     grim
