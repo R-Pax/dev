@@ -275,6 +275,12 @@ KERNEL_PARAMS="$(tr '\n' ' ' < "$TOPLEVEL/kernel-params" 2>/dev/null || true)"
 GRAVITY_PARAMS="$(tr ' ' '\n' </proc/cmdline | grep -vE '^(BOOT_IMAGE|root|rootflags|rootfstype|initrd|rhgb|quiet|ro|rw)(=|$)' | tr '\n' ' ')"
 KERNEL_PARAMS="$GRAVITY_PARAMS $KERNEL_PARAMS"
 
+for required_arg in idle=nop arm64.nowfxt; do 
+    grep -qE "(^| )${required_arg}( |$)" <<< "$KERNEL_PARAMS" \
+      || KERNEL_PARAMS="$KERNEL_PARAMS $required_arg"
+done
+ 
+
 if [[ "$NIXOS_ENTRY_EXISTS" -eq 1 ]]; then
   log "Replacing the nixOS boot entry from the previous run"
   awk '/^menuentry .*--id .nixos-m4./ { skip = 1 } !skip { print } skip && /^}/ { skip = 0 }' /boot/grub2/grub.cfg > /boot/grub2/grub.cfg.new

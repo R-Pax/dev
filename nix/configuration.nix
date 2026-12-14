@@ -178,7 +178,7 @@ in {
   boot.kernelPackages = kernelPackages;
   system.boot.loader.kernelFile = "Image";
   system.boot.loader.initrdFile = "initrd";
-  boot.kernelParams = [ "rootwait" ];
+  boot.kernelParams = [ "rootwait" "idle=nop" "arm64.nowfxt" ];
 
   # Use the kernel's built-in drivers and vendor firmware in the initrd.
   boot.initrd.enable = true;
