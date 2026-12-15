@@ -115,6 +115,16 @@ in {
           hash = "sha256-S4E2PB8Wgtv5BZ/WVHE0wm1kuhqpyXsV48MI20prZ+I=";
         };
       });
+
+      # HDMI-hotplug fix: backport of upstream aquamarine PR #406 (GBM-platform
+      # fallback + stop requiring a renderer when it cannot be created).
+      # Fixes: monitor power-off -> permanent "No signal" until the mac rebooted.
+      # nix applies the patch automatically at build time.
+      # Remove when nixpkgs ships aquamarine containing #406 with a matching hyprland.
+      # I know I'll forget lol
+      aquamarine = prev.aquamarine.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./assets/aquamarine-0.11.0-hdmi.patch ];
+      });
     })
   ];
 
