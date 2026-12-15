@@ -142,9 +142,18 @@ in {
 
   environment.variables.UXPLAYRC = "/etc/uxplayrc";
 
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = true;
+      PermitRootLogin = "no";
+    };
+  };
+
   # AirPlay firewall rules
   networking.firewall.interfaces."end0" = {
     allowedTCPPorts = [
+      22
       3689
       5000
       7000
