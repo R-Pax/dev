@@ -1,0 +1,19 @@
+--- a/src/backend/drm/DRM.cpp	2026-12-15 18:05:42.703364864 +0100
++++ b/src/backend/drm/DRM.cpp	2026-12-15 18:05:47.016469784 +0100
+@@ -625,7 +625,16 @@
+     rendererState.renderer = CDRMRenderer::attempt(backend.lock(), gpu->renderNodeFd >= 0 ? gpu->renderNodeFd : gpu->fd);
+ 
+     if (!rendererState.renderer) {
++        // Backport of upstream aquamarine PR #406 (generalizes the evdi-only
++        // narrow fallback from PR #310).
++        backend->log(AQ_LOG_DEBUG, "drm: initMgpu: no EGL device matches this DRM node, trying the GBM platform");
++        rendererState.renderer = CDRMRenderer::attempt(backend.lock(), newAllocator);
++    }
++
++    if (!rendererState.renderer) {
+         backend->log(AQ_LOG_ERROR, "drm: initMgpu: no renderer");
++        // Backport of upstream aquamarine PR #406.
++        rendererRequired = false;
+         return false;
+     }
+ 
