@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# update.sh 
+# update.sh
 #
 # Pulls the newest Gravity 16k kernel RPMs from the project's Fedora COPR repo,
 # re-wraps them into the nixOS prebuilt-kernel assets, rebuilds the flake,
@@ -55,13 +55,13 @@ check_booted_nixos() {
     grep -q "gravity" <(tr '\0' ' ' </proc/cmdline) 2>/dev/null || true   # informational only
 }
 
-# Read ROOT_UUID / BOOT_UUID from filesystems.nix. 
+# Read ROOT_UUID / BOOT_UUID from filesystems.nix
 read_disk_ids() {
     ROOT_UUID="$(grep -oP 'device = "/dev/disk/by-uuid/\K[0-9a-f-]+' "$REPO_DIR/filesystems.nix" | head -1)"
     BOOT_UUID="$(grep -oP 'device = "/dev/disk/by-uuid/\K[0-9a-f-]+' "$REPO_DIR/filesystems.nix" | tail -1)"
     [[ "$ROOT_UUID" =~ ^[0-9a-f-]{36}$ ]] || die "Could not read ROOT_UUID from filesystems.nix"
     [[ "$BOOT_UUID" =~ ^[0-9a-f-]{36}$ ]] || die "Could not read BOOT_UUID from filesystems.nix"
-    grep -q 'subvol=nixos' "$REPO_DIR/filesystems.nix" || die "filesystems.nix does not use subvol=nixos; refusing to write a GRUB entry for an unknown root."
+    grep -q 'subvol=nixos' "$REPO_DIR/filesystems.nix" || die "filesystems.nix does not use subvol=nixos, refusing to write a GRUB entry for an unknown root."
 }
 
 # Provision extraction tools from nixpkgs (cached after first use).
@@ -90,7 +90,7 @@ get_tools() {
     done
 }
 
-# Query the COPR repo metadata; find the newest kernel NVR and the payload RPM URLs.
+# Query the COPR repo metadata, find the newest kernel NVR and the payload RPM URLs.
 # Sets: LATEST_NVR, LATEST_VER, LATEST_REL, RPM_URLS (array: core + every modules subpackage).
 query_copr() {
     log "Querying COPR repo metadata: $COPR_BASE"
@@ -205,7 +205,7 @@ cmd_update() {
     local CURRENT_KVER="$(uname -r)"
     local CURRENT_NVR="${CURRENT_KVER%.aarch64+16k}"
     [[ -d "$ASSETS_DIR" ]] || die "$ASSETS_DIR missing, this machine was not installed with the expected layout."
-    # The repo belongs to a regular user; files written below are handed back.
+    # The repo belongs to a regular user, files written below are handed back.
     local REPO_USER REPO_HOME
     REPO_USER="$(stat -c %U "$REPO_DIR")"
     REPO_HOME="$(getent passwd "$REPO_USER" | cut -d: -f6)"
@@ -252,14 +252,14 @@ cmd_update() {
     [[ -s "$NEWKVER_DIR/config" ]] || die "kernel config missing in extracted tree"
     [[ -s "$NEWKVER_DIR/dtb/apple/t8132-j773g.dtb" ]] || die "J773g device tree missing in extracted tree"
 
-    # Mandatory built-in options 
+    # Mandatory built-in options
     for opt in ARM64_16K_PAGES BLK_DEV_INITRD DEVTMPFS DEVTMPFS_MOUNT EFI EFI_STUB EFI_ZBOOT OF \
                KERNEL_ZSTD NVME_CORE BLK_DEV_NVME NVME_APPLE APPLE_MAILBOX APPLE_SART BTRFS_FS EXT4_FS RD_ZSTD; do
         grep -qx "CONFIG_${opt}=y" "$NEWKVER_DIR/config" \
             || die "New kernel lacks built-in CONFIG_${opt}, cannot boot this root. Aborting (nothing was changed)."
     done
 
-    # 4. generate module index files (depmod),  RPM payload does not carry them
+    # 4. generate module index files (depmod), RPM payload does not carry them
     log "Generating module dependency index (depmod)"
     "$KMOD_BIN/depmod" -b "$EXTRACT_ROOT" "$NEW_KVER" || die "depmod failed"
     [[ -s "$NEWKVER_DIR/modules.dep" ]] || die "depmod produced no modules.dep"
@@ -282,7 +282,7 @@ cmd_update() {
     cp -a "$NEWKVER_DIR/." "$ASSETS_DIR/modules/"
     rm -rf "$ASSETS_DIR/modules/build" "$ASSETS_DIR/modules/source"
     [[ -s "$ASSETS_DIR/modules/modules.dep" ]] || die "module index missing in assets"
-    [[ -s "$ASSETS_DIR/firmware/vendor/.vendorfw.manifest" ]] || die "vendor firmware manifest missing in assets — do not delete assets/firmware"
+    [[ -s "$ASSETS_DIR/firmware/vendor/.vendorfw.manifest" ]] || die "vendor firmware manifest missing in assets, do not delete assets/firmware"
 
     # 6. patch configuration.nix
     log "Patching configuration.nix: $CURRENT_KVER -> $NEW_KVER"
@@ -296,10 +296,10 @@ cmd_update() {
     if [[ "$CONFIGURED_KVER" == "$CURRENT_KVER" ]]; then
         sed -i "s/kernelRelease = \"$(esc "$CURRENT_KVER")\";/kernelRelease = \"$(esc "$NEW_KVER")\";/" "$CFG"
     elif [[ "$CONFIGURED_KVER" != "$NEW_KVER" ]]; then
-        die "configuration.nix kernelRelease ($CONFIGURED_KVER) matches neither the running kernel ($CURRENT_KVER) nor the target ($NEW_KVER),  manual review needed"
+        die "configuration.nix kernelRelease ($CONFIGURED_KVER) matches neither the running kernel ($CURRENT_KVER) nor the target ($NEW_KVER), manual review needed"
     fi
     grep -qF "kernelRelease = \"$NEW_KVER\";" "$CFG" || die "kernelRelease patch did not apply"
-    # kernelBase version only changes when the upstream Linux version bumps 
+    # kernelBase version only changes when the upstream Linux version bumps
     local CUR_VER="${CURRENT_NVR%-*}"
     sed -i "s/version = \"$(esc "$CUR_VER")\";/version = \"$(esc "$LATEST_VER")\";/" "$CFG" || true
     chown -R "$(stat -c %u "$REPO_DIR"):$(stat -c %g "$REPO_DIR")" \
@@ -330,13 +330,13 @@ cmd_update() {
         || die "Built kernel does not match assets/vmlinuz, the build used stale assets."
     log "Built: $TOPLEVEL"
 
-    # 9. activate the new userspace now (running kernel stays old — that is fine)
+    # 9. activate the new userspace now (running kernel stays old, that is fine)
     local OLD_TOPLEVEL
     OLD_TOPLEVEL="$(readlink -f /run/current-system)"   # captured before the switch, it is the rollback target
-    [[ -e "$OLD_TOPLEVEL/init" ]] || die "Current toplevel $OLD_TOPLEVEL/init missing; cannot record rollback target."
+    [[ -e "$OLD_TOPLEVEL/init" ]] || die "Current toplevel $OLD_TOPLEVEL/init missing, cannot record rollback target."
     log "Switching into the new generation"
     # switch-to-configuration exits with the count of units that failed to
-    # (re)start; units already failing before the switch keep failing, so only
+    # (re)start, units already failing before the switch keep failing, so only
     # brand-new failures are fatal.
     local PRE_FAILED POST_FAILED NEWLY_FAILED
     PRE_FAILED="$(systemctl list-units --failed --no-legend --plain | awk '{print $1}' | sort)"
@@ -349,7 +349,7 @@ cmd_update() {
         warn "switch exited non-zero, but the failed units are unchanged pre-existing ones; continuing"
     fi
 
-    # 9b. record the update in git now that it actually happened; scoped to
+    # 9b. record the update in git now that it actually happened, scoped to
     # the paths the updater touches, so a re-run with identical assets is a no-op.
     if git -C "$REPO_DIR" rev-parse --show-toplevel >/dev/null 2>&1; then
         sudo -u "$REPO_USER" env HOME="$REPO_HOME" git -C "$REPO_DIR" commit -m \
@@ -359,13 +359,13 @@ cmd_update() {
                    printf 'nix: kernel %s -> %s (auto)' "$CURRENT_NVR" "$LATEST_NVR"
                fi)" \
             -- assets configuration.nix \
-            || log "git: assets/configuration unchanged — no commit needed"
+            || log "git: assets/configuration unchanged, no commit needed"
     fi
 
     # 10. stage /boot (keep the previous set for rollback)
     local BOOT_FREE_KIB
     BOOT_FREE_KIB="$(df -Pk /boot | awk 'NR==2{print $4}')"
-    [[ "$BOOT_FREE_KIB" -ge 500000 ]] || die "/boot has only $((BOOT_FREE_KIB/1024)) MiB free; need ~500 MiB to stage + keep a rollback copy."
+    [[ "$BOOT_FREE_KIB" -ge 500000 ]] || die "/boot has only $((BOOT_FREE_KIB/1024)) MiB free, need ~500 MiB to stage + keep a rollback copy."
     rm -rf "$BOOT_PREV"; mkdir -p "$BOOT_PREV"
     cp -a "$BOOT_DIR/Image" "$BOOT_DIR/initrd" "$BOOT_DIR/t8132-j773g.dtb" "$BOOT_PREV/" 2>/dev/null \
         || die "Could not back up current $BOOT_DIR files"
@@ -425,11 +425,11 @@ EOF_GRUB
     echo "Next steps:"
     echo "  1. sudo systemctl reboot (one-time boot into nixOS is armed)"
     echo "  2. after reboot: sudo bash update.sh verify"
-    echo "  3. if boot fails, the machine falls back to Gravity; boot nixOS via the GRUB menu,"
+    echo "  3. if boot fails, the machine falls back to Gravity, boot nixOS via the GRUB menu,"
     echo "     then run: sudo bash update.sh rollback"
 }
 
-# -------------- verify subcommands --------------
+# -------------- verify subcommand --------------
 cmd_verify() {
     need_root verify
     [[ -f "$STATE_DIR/pending-kver" ]] || die "No pending update recorded, run update.sh update first."
@@ -493,9 +493,9 @@ menuentry '$ENTRY_TITLE' --id '$ENTRY_ID' {
 }
 EOF_GRUB
     get_tools || true
-    "$GRUB_BIN/grub-script-check" "$GRUB_CFG.new" || die "grub syntax check failed; original untouched"
+    "$GRUB_BIN/grub-script-check" "$GRUB_CFG.new" || die "grub syntax check failed, original untouched"
     cat "$GRUB_CFG.new" > "$GRUB_CFG"; rm -f "$GRUB_CFG.new"
-    "$GRUB_BIN/grub-editenv" "$GRUB_ENV" set next_entry="$ENTRY_ID" || warn "Could not arm one-time boot; select manually."
+    "$GRUB_BIN/grub-editenv" "$GRUB_ENV" set next_entry="$ENTRY_ID" || warn "Could not arm one-time boot, select manually."
     rm -f "$STATE_DIR/pending-kver"
     log "Rollback staged, reboot now (sudo systemctl reboot), then the old kernel $PREV_KVER boots."
     warn "configuration.nix still references the newer kernel, run update.sh again later, or git -C $REPO_DIR revert the auto kernel commit."
@@ -504,12 +504,12 @@ EOF_GRUB
 # -------------- cleanup subcommand --------------
 cmd_cleanup() {
     need_root cleanup
-    [[ -f "$STATE_DIR/pending-kver" ]] && die "Update pending verification — run verify (or rollback) before cleanup."
+    [[ -f "$STATE_DIR/pending-kver" ]] && die "Update pending verification, run verify (or rollback) before cleanup."
     local LAST
     LAST="$(cat "$STATE_DIR/last-kver" 2>/dev/null || uname -r)"
     log "Cleaning old kernel artifacts (keeping current: $LAST)"
     # Keep the newest 3 system generations (current + two rollback candidates),
-    # then garbage-collect everything 
+    # then garbage-collect everything.
     nix-env -p /nix/var/nix/profiles/system --delete-generations +3 || warn "generation pruning failed"
     nix-collect-garbage -d || warn "garbage collection failed"
     rm -rf "$WORK_DIR" "$BOOT_PREV"

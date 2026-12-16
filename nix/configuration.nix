@@ -1,7 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  kernelRelease = "7.3.0-543.gravity.fc44.aarch64+16k";
+  kernelRelease = "7.3.0-544.gravity.fc44.aarch64+16k";
 
   # Read the configuration of the prebuilt Gravity kernel.
   kernelConfigLines = lib.splitString "\n" (builtins.readFile ./assets/kernel.config);
