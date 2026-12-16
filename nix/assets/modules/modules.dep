@@ -1386,7 +1386,6 @@ kernel/drivers/net/wireless/ti/wl1251/wl1251_sdio.ko.xz: kernel/drivers/net/wire
 kernel/drivers/net/wireless/ti/wl18xx/wl18xx.ko.xz: kernel/drivers/net/wireless/ti/wlcore/wlcore.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko.xz: kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
 kernel/drivers/net/wireless/virtual/virt_wifi.ko.xz: kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
-kernel/drivers/net/wireless/apple/centauri/centauri.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
 kernel/drivers/net/mctp/mctp-serial.ko.xz:
 kernel/drivers/net/mctp/mctp-i3c.ko.xz: kernel/drivers/i3c/i3c.ko.xz
 kernel/drivers/net/mctp/mctp-usb.ko.xz: kernel/drivers/net/mctp/mctp-usblib.ko.xz
@@ -4752,3 +4751,191 @@ kernel/net/hsr/hsr.ko.xz:
 kernel/net/qrtr/qrtr.ko.xz:
 kernel/net/qrtr/qrtr-smd.ko.xz: kernel/net/qrtr/qrtr.ko.xz kernel/drivers/rpmsg/rpmsg_core.ko.xz
 kernel/net/qrtr/qrtr-mhi.ko.xz: kernel/net/qrtr/qrtr.ko.xz kernel/drivers/bus/mhi/host/mhi.ko.xz
+internal/lib/crypto/tests/sha3_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iommu/io-pgtable-arm-selftests.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/is_signed_type_kunit.ko.xz:
+internal/lib/kunit/kunit-example-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/test_bits.ko.xz:
+internal/lib/math/tests/gcd_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/base/test/swnode-devlink-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/glob_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/math/tests/int_log_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/trace/rv/rv_monitors_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/codecs/snd-soc-cs35l56-test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/sound/soc/codecs/snd-soc-cs35l56.ko.xz kernel/sound/soc/codecs/snd-soc-wm-adsp.ko.xz kernel/sound/soc/codecs/snd-soc-cs35l56-shared.ko.xz kernel/sound/soc/codecs/snd-soc-cs-amp-lib.ko.xz kernel/drivers/firmware/cirrus/cs_dsp.ko.xz kernel/drivers/soundwire/soundwire-bus.ko.xz kernel/sound/soc/sdca/snd-soc-sdca.ko.xz
+internal/drivers/gpu/drm/imagination/pvr_test.ko.xz: kernel/drivers/gpu/drm/imagination/powervr.ko.xz kernel/drivers/gpu/drm/drm_gpuvm.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/soc-ops-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/fortify_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iio/test/iio-test-multiply.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/iio/industrialio.ko.xz
+internal/drivers/interconnect/icc-kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/irq/refcount_interrupt_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/stackinit_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/firmware/cirrus/test/cs_dsp_test_utils.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/uuid_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/of/of_kunit_helpers.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/slub_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_managed_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/raid/raid6/tests/raid6_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/aes_cbc_macs_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/sha224_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_plane_helper_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/scsi/scsi_proto_test.ko.xz:
+internal/lib/packing_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/soc-utils-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/codecs/snd-soc-cs35l56-shared-test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/sound/soc/codecs/snd-soc-cs35l56-shared.ko.xz kernel/sound/soc/codecs/snd-soc-cs-amp-lib.ko.xz kernel/drivers/firmware/cirrus/cs_dsp.ko.xz
+internal/drivers/clk/clk-gate_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/fs/fat/fat_test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/fs/fat/fat.ko.xz
+internal/lib/tests/test_ratelimit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iio/test/iio-test-gts.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/iio/industrialio-gts-helper.ko.xz
+internal/net/core/net_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/clk/clk-divider_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/firmware/cirrus/test/cs_dsp_test.ko.xz: internal/drivers/firmware/cirrus/test/cs_dsp_test_utils.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/firmware/cirrus/cs_dsp.ko.xz
+internal/lib/crypto/tests/sha384_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_dp_mst_helper_test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/gpu/drm/display/drm_display_helper.ko.xz kernel/drivers/media/cec/core/cec.ko.xz
+internal/drivers/gpu/drm/tests/drm_format_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/base/power/runtime-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/fs/hfsplus/unicode_test.ko.xz: kernel/fs/hfsplus/hfsplus.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/net/hsr/prp_dup_discard_test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/net/hsr/hsr.ko.xz
+internal/drivers/dma-buf/dmabuf_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/core/sound_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/test_module.ko.xz:
+internal/lib/crypto/tests/aes_gcm_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/sha1_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/siphash_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_atomic_commit_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/vkms/tests/vkms-kunit-tests.ko.xz: kernel/drivers/gpu/drm/vkms/vkms.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_fixp_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/test_lockup.ko.xz:
+internal/lib/test_vmalloc.ko.xz:
+internal/lib/tests/checksum_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/torture.ko.xz:
+internal/mm/kfence/kfence_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/crypto/async_tx/raid6test.ko.xz: kernel/crypto/async_tx/async_raid6_recov.ko.xz kernel/crypto/async_tx/async_memcpy.ko.xz kernel/crypto/async_tx/async_pq.ko.xz kernel/crypto/async_tx/async_xor.ko.xz kernel/crypto/async_tx/async_tx.ko.xz
+internal/lib/crypto/tests/aes_ccm_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iio/test/iio-test-format.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/iio/industrialio.ko.xz
+internal/lib/crypto/tests/blake2s_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/of/overlay-test.ko.xz: internal/drivers/of/of_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/bitfield_kunit.ko.xz:
+internal/kernel/locking/locktorture.ko.xz: internal/kernel/torture.ko.xz
+internal/drivers/hid/hid-uclogic-test.ko.xz: kernel/drivers/hid/hid-uclogic.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/codecs/snd-soc-cs-amp-lib-test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/sound/soc/codecs/snd-soc-cs-amp-lib.ko.xz kernel/drivers/firmware/cirrus/cs_dsp.ko.xz
+internal/drivers/gpu/drm/tests/drm_atomic_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/kernel/crash_core_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/sysctl-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/base64_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_sysfb_modeset_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/longest_symbol_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/input/tests/input_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/math/tests/polynomial_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/lib/math/polynomial.ko.xz
+internal/drivers/gpu/drm/tests/drm_probe_helper_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/min_heap_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iio/test/iio-test-rescale.ko.xz: kernel/drivers/iio/afe/iio-rescale.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/iio/industrialio.ko.xz
+internal/lib/crypto/tests/sha512_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/blake2b_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/base/regmap/regmap-kunit.ko.xz: kernel/drivers/base/regmap/regmap-raw-ram.ko.xz kernel/drivers/base/regmap/regmap-ram.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/net/netdevsim/netdevsim.ko.xz: internal/drivers/ptp/ptp_mock.ko.xz kernel/net/psample/psample.ko.xz
+internal/drivers/net/wwan/wwan_hwsim.ko.xz: kernel/drivers/net/wwan/wwan.ko.xz kernel/drivers/gnss/gnss.ko.xz
+internal/lib/crypto/tests/poly1305_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/printk/printk_ringbuffer_kunit_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/overflow_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/cpumask_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/list-private-test.ko.xz:
+internal/lib/crypto/tests/nh_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/lib/crypto/libnh.ko.xz
+internal/drivers/of/of_test.ko.xz: internal/drivers/of/of_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/phy/phy-common-props-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/time/time_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/nvme/common/tests/auth_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/drivers/snd-pcmtest.ko.xz:
+internal/lib/tests/blackhole_dev_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/scanf_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/randstruct_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/math/tests/int_sqrt_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_format_helper_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/seq_buf_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/mac80211/tests/mac80211-tests.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+internal/drivers/gpu/drm/tests/drm_rect_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/clk/clk-test.ko.xz: internal/drivers/clk/clk_kunit_helpers.ko.xz internal/drivers/of/of_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/crc/tests/crc_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/lib/crc/crc7.ko.xz
+internal/lib/tests/util_macros_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_damage_helper_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/resource_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/clk/clk_kunit_helpers.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/platform/chrome/cros_kunit_proto_test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/platform/chrome/cros-ec-proto.ko.xz
+internal/drivers/rtc/test_rtc_lib.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_framebuffer_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_bridge_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_edid.ko.xz internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/gpu/drm/display/drm_display_helper.ko.xz kernel/drivers/media/cec/core/cec.ko.xz
+internal/drivers/gpu/drm/tests/drm_cmdline_parser_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/printf_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/core/pktgen.ko.xz:
+internal/lib/tests/test_kprobes.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/fs/unicode/tests/utf8_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/fs/hfs/string_test.ko.xz: kernel/fs/hfs/hfs.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/memcpy_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/polyval_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/core/dev_addr_lists_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/leds/led-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/chacha20poly1305_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/ghash_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/net/wireless/intel/iwlwifi/mld/tests/iwlmld-tests.ko.xz: kernel/drivers/net/wireless/intel/iwlwifi/mld/iwlmld.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+internal/drivers/net/wireless/intel/iwlwifi/tests/iwlwifi-tests.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
+internal/lib/tests/test_linear_ranges.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/net/wireless/intel/iwlwifi/mvm/tests/iwlmvm-tests.ko.xz: kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko.xz kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+internal/drivers/net/ethernet/rocker/rocker.ko.xz:
+internal/lib/test_bpf.ko.xz:
+internal/drivers/gpu/drm/scheduler/tests/drm-sched-tests.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/math/tests/rational_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/hashtable_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/mptcp/mptcp_token_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/handshake/handshake-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/clk/clk-fixed-rate-test.ko.xz: internal/drivers/clk/clk_kunit_helpers.ko.xz internal/drivers/of/of_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/cmdline_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/random32_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/kunit_iov_iter.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/sha256_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/rxrpc/tests/rxrpc_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/net/rxrpc/rxrpc.ko.xz kernel/net/ipv6/ip6_udp_tunnel.ko.xz kernel/lib/crypto/libdes.ko.xz kernel/net/ipv4/udp_tunnel.ko.xz kernel/crypto/krb5/krb5.ko.xz
+internal/drivers/firmware/efi/test/efi_test.ko.xz:
+internal/net/wireless/tests/cfg80211-tests.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz
+internal/lib/tests/string_helpers_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/string_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_exec_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/ptp/ptp_mock.ko.xz:
+internal/lib/tests/test_hash.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpio/gpiolib-kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/md5_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/raid/xor/tests/xor_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/bitops_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/crypto/tests/curve25519_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/lib/crypto/libcurve25519.ko.xz
+internal/lib/math/tests/int_pow_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/usercopy_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/mm/tests/lazy_mmu_mode_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/test_kmod.ko.xz:
+internal/lib/tests/test_sort.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/spi/tests/spi-dma-kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/kfifo_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/hwtracing/coresight/coresight-kunit-tests.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/hwtracing/coresight/coresight.ko.xz
+internal/lib/test_hmm.ko.xz:
+internal/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_edid.ko.xz internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/gpu/drm/display/drm_display_helper.ko.xz kernel/drivers/media/cec/core/cec.ko.xz
+internal/fs/ext4/ext4-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_mm_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/tests/gpu_buddy_tests.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/dim/dim_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/net/mptcp/mptcp_crypto_test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/kunit/kunit.ko.xz:
+internal/lib/tests/list-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/net/wireless/virtual/mac80211_hwsim.ko.xz: kernel/net/mac80211/mac80211.ko.xz kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+internal/lib/crypto/tests/mldsa_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_gem_shmem_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/math/tests/prime_numbers_kunit.ko.xz: kernel/lib/math/prime_numbers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_kunit_edid.ko.xz:
+internal/lib/kunit/kunit-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iommu/generic_pt/fmt/iommu_pt_kunit_test.ko.xz: internal/lib/kunit/kunit.ko.xz kernel/drivers/iommu/generic_pt/fmt/iommu_amdv1.ko.xz
+internal/lib/kunit/backtrace-suppression-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/sound/soc/soc-card-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/gpu/drm/tests/drm_connector_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz kernel/drivers/gpu/drm/display/drm_display_helper.ko.xz kernel/drivers/media/cec/core/cec.ko.xz
+internal/drivers/gpu/drm/tests/drm_modes_test.ko.xz: internal/drivers/gpu/drm/tests/drm_kunit_helpers.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/sound/hda/codecs/side-codecs/snd-hda-cirrus-scodec-test.ko.xz: kernel/sound/hda/codecs/side-codecs/snd-hda-cirrus-scodec.ko.xz internal/lib/kunit/kunit.ko.xz
+internal/lib/tests/ffs_kunit.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/lib/kunit/platform-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-test.ko.xz: internal/lib/kunit/kunit.ko.xz
+internal/kernel/rcu/rcutorture.ko.xz: internal/kernel/torture.ko.xz
+internal/drivers/clk/clk-fractional-divider_test.ko.xz: internal/lib/kunit/kunit.ko.xz

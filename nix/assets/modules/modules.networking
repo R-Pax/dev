@@ -39,7 +39,6 @@ cdc_ether.ko
 cdc_mbim.ko
 cdc_ncm.ko
 cdc_subset.ko
-centauri.ko
 ch9200.ko
 cw1200_core.ko
 cx82310_eth.ko

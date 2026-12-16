@@ -8818,14 +8818,6 @@ alias usb:v0586p3402d*dc*dsc*dp*ic*isc*ip*in* zd1211rw
 alias usb:v0586p3401d*dc*dsc*dp*ic*isc*ip*in* zd1211rw
 alias usb:v0105p145Fd*dc*dsc*dp*ic*isc*ip*in* zd1211rw
 alias rtnl-link-virt_wifi virt_wifi
-alias pci:v0000106Bd00001901sv*sd*bc*sc*i* centauri
-alias pci:v0000106Bd00001900sv*sd*bc*sc*i* centauri
-alias of:N*T*Capple,t2026-centauri-bluetoothC* centauri
-alias of:N*T*Capple,t2026-centauri-bluetooth centauri
-alias pci:v0000106Bd00001903sv*sd*bc*sc*i* centauri
-alias of:N*T*Cpci106b,1902C* centauri
-alias of:N*T*Cpci106b,1902 centauri
-alias pci:v0000106Bd00001902sv*sd*bc*sc*i* centauri
 alias i3c:dcrCCmanuf*part*ext* mctp_i3c
 alias usb:v*p*d*dc*dsc*dp*ic14isc02ip01in* mctp_usb
 alias usb:v*p*d*dc*dsc*dp*ic14isc00ip01in* mctp_usb
@@ -28808,3 +28800,6 @@ alias rtnl-link-hsr hsr
 alias net-pf-42 qrtr
 alias rpmsg:IPCRTR qrtr_smd
 alias mhi:IPCR qrtr_mhi
+alias rtnl-link-netdevsim netdevsim
+alias pci:v00001B36d00000006sv*sd*bc*sc*i* rocker
+alias virtio:d0000001Dv* mac80211_hwsim

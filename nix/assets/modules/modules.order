@@ -1536,7 +1536,6 @@ kernel/drivers/net/wireless/ti/wl18xx/wl18xx.ko
 kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko
 kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko
 kernel/drivers/net/wireless/virtual/virt_wifi.ko
-kernel/drivers/net/wireless/apple/centauri/centauri.ko
 kernel/drivers/net/mctp/mctp-serial.ko
 kernel/drivers/net/mctp/mctp-i3c.ko
 kernel/drivers/net/mctp/mctp-usb.ko
