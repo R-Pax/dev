@@ -32,12 +32,9 @@ if [[ -z "$NIX_BIN" ]]; then
 fi
 [[ -n "$NIX_BIN" ]] || die "Could not find nix. Check that the nix daemon is installed and run this with sudo from your normal account."
 
-# These are hardcoded, edit them before running the installer,
-# I have found no better way of doing this. 
+# The filesystem UUIDs are read from the mounted filesystems
+# KVER and ROOT_SUBVOL are hardcoded, edit them before running the installer.
 
-ROOT_UUID="74dd8c4d-8038-45f4-a855-8598999a3a3e"
-BOOT_UUID="795b2aac-0027-4227-b20b-78428deadfd8"
-ESP_UUID="0BDF-EDDB"
 ROOT_SUBVOL="nixos"
 KVER="7.3.0-543.gravity.fc44.aarch64+16k"
 BACKUP="/boot/nixos-m4-backup-$(date +%Y%m%d-%H%M%S)"
@@ -76,12 +73,15 @@ log "Checking current filesystem and boot layout"
 [[ "$(findmnt -no TARGET -T /boot/efi)" == /boot/efi ]] || die "/boot/efi is not mounted."
 [[ "$(findmnt -no FSTYPE -T /home)" == btrfs ]] || die "/home is not Btrfs."
 
+# The ESP is not checked by UUID, the vendor firmware archive check below
+# already proves it is Gravity's.
 ROOT_SOURCE="$(findmnt -no SOURCE -T / | sed 's/\[.*//')"
 HOME_SOURCE="$(findmnt -no SOURCE -T /home | sed 's/\[.*//')"
-[[ "$(blkid -s UUID -o value "$ROOT_SOURCE")" == "$ROOT_UUID" ]] || die "Root filesystem UUID does not match the report."
-[[ "$(blkid -s UUID -o value "$HOME_SOURCE")" == "$ROOT_UUID" ]] || die "/home is not on the expected Btrfs filesystem."
-[[ "$(blkid -s UUID -o value "$(findmnt -no SOURCE -T /boot)")" == "$BOOT_UUID" ]] || die "/boot UUID changed; refusing to write there."
-[[ "$(blkid -s UUID -o value "$(findmnt -no SOURCE -T /boot/efi)")" == "$ESP_UUID" ]] || die "EFI partition UUID changed; refusing to continue."
+ROOT_UUID="$(blkid -s UUID -o value "$ROOT_SOURCE" || true)"
+BOOT_UUID="$(blkid -s UUID -o value "$(findmnt -no SOURCE -T /boot)" || true)"
+[[ "$ROOT_UUID" =~ ^[0-9a-f-]{36}$ ]] || die "Could not read the UUID of the root Btrfs filesystem."
+[[ "$BOOT_UUID" =~ ^[0-9a-f-]{36}$ ]] || die "Could not read the UUID of /boot."
+[[ "$(blkid -s UUID -o value "$HOME_SOURCE")" == "$ROOT_UUID" ]] || die "/home is not on the same Btrfs filesystem as /."
 
 BOOT_MOUNT_OPTS="$(findmnt -no OPTIONS -T /boot)"
 HOME_MOUNT_OPTS="$(findmnt -no OPTIONS -T /home)"
