@@ -39,7 +39,6 @@ curl -fsSL https://install.gravitylinux.org | sh
 ```
 
 2. From Fedora:
-!!! You will need to update the disk UUID @lines 38 & 39 for this to work
 ```
 git clone https://codeberg.org/R-Pax/dev
 cd dev
