@@ -103,7 +103,7 @@ let
 
     dns = {
       # Whether Quad9 may be selected among Nym's default DNS servers
-      allowQuad9 = true;
+      allowQuad9 = false;
 
       # Optional custom DNS URLs, for example:
       # [ "https://dns.quad9.net/dns-query#dns.quad9.net" ]
