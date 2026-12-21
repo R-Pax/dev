@@ -83,6 +83,9 @@ let
   # Create the NixOS package set for this kernel.
   kernelPackages = pkgs.linuxKernel.packagesFor kernel;
 
+  # AirPlay 2 remote control requires the newer Shairport Sync/NQPTP pair.
+  airplayPkgs = inputs.nixpkgsUnstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+
   # Include the vendor firmware required by the M4 hardware.
   vendorFirmware = pkgs.runCommand "gravity-m4-vendor-firmware" { } ''
     mkdir -p "$out/lib/firmware"
@@ -309,7 +312,7 @@ in {
         };
       '';
 
-      shairportPackage = pkgs.shairport-sync.override {
+      shairportPackage = airplayPkgs.shairport-sync.override {
         enableAirplay2 = true;
       };
     in {
@@ -331,7 +334,7 @@ in {
     after = [ "network.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.nqptp}/bin/nqptp";
+      ExecStart = "${airplayPkgs.nqptp}/bin/nqptp";
       Restart = "on-failure";
       RestartSec = "5s";
     };

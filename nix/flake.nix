@@ -5,6 +5,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    # Tested unstable revision for AirPlay 2 remote control. Keep this separate
+    # from the stable system package set so only Shairport Sync and NQPTP move.
+    nixpkgsUnstable.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+
     # Use the Mesa version from Gravity Linux for proper M4 graphics support.
     firn = {
       url = "github:Youwes09/Firn/28da0767905094c9daa1bceeedbbf14a1161702a";
