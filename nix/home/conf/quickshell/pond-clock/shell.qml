@@ -31,7 +31,7 @@ ShellRoot {
         BackgroundEffect.blurRegion: cardBlur
         Region {
           id: cardBlur
-          regions: [clock.blurRegion]
+          regions: [clock.blurRegion, mediaWidget.blurRegion]
         }
 
         Rectangle {
@@ -254,6 +254,15 @@ ShellRoot {
           y: window.cardHeight + 16
           width: 156
           height: parent.height - window.cardHeight - 26
+
+          MediaCard {
+            id: mediaWidget
+            width: parent.width
+            cardFill: root.cardFill
+            cardHoverFill: root.cardHoverFill
+            cardOutline: root.cardOutline
+            foreground: root.foreground
+          }
         }
       }
     }
