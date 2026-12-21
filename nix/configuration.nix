@@ -94,7 +94,7 @@ let
   signal = pkgs.callPackage ./applications/signal.nix { };
 
 in {
-  imports = [ ./applications/nym.nix ];
+  imports = [ ./applications/nym.nix ./boot.nix ];
 
   nixpkgs.hostPlatform = "aarch64-linux";
   system.stateVersion = "26.05";
@@ -214,7 +214,8 @@ in {
   # Use the device tree supplied by Gravity.
   hardware.deviceTree.enable = false;
 
-  # Keep the existing bootloader; do not install another one.
+  # The Gravity installer owns the ESP-side chain, boot.nix stages the
+  # kernel, initrd and native GRUB entry on each switch.
   boot.loader.grub.enable = false;
   boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = false;
