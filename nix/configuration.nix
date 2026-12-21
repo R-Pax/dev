@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, vicinae, ... }:
 
 let
   kernelRelease = "7.3.0-544.gravity.fc44.aarch64+16k";
@@ -95,6 +95,11 @@ let
 
 in {
   imports = [ ./applications/nym.nix ./boot.nix ];
+
+  programs.vicinae.input-server = {
+    enable = true;
+    package = vicinae;
+  };
 
   nixpkgs.hostPlatform = "aarch64-linux";
   system.stateVersion = "26.05";
@@ -361,7 +366,6 @@ in {
     rustc
     gcc
     waybar
-    wofi
     grim
     slurp
     wl-clipboard
@@ -371,7 +375,7 @@ in {
     hyprpaper
     playerctl
     uxplay
-  ];
+  ] ++ [ vicinae ];
 
   # Enable flakes and the new Nix command.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

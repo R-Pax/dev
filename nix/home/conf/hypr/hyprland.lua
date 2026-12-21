@@ -3,7 +3,7 @@
 local mod = "SUPER"
 
 local terminal = "ghostty"  
-local menu = "wofi --show drun"
+local menu = "vicinae toggle"
 
 -- Monitors
 hl.monitor({

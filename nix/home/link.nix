@@ -1,7 +1,13 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.file.".zshrc".source = ./conf/zsh/.zshrc;
+  home.file.".local/share/fonts/vicinae/Poly-Regular.ttf".source = ./conf/fonts/Poly-Regular.ttf;
+  home.file.".local/share/fonts/vicinae/OFL-Poly.txt".source = ./conf/fonts/OFL-Poly.txt;
+  home.file.".local/share/fonts/vicinae/Onest-Variable.ttf".source = ./conf/fonts/Onest-Variable.ttf;
+  home.file.".local/share/fonts/vicinae/OFL-Onest.txt".source = ./conf/fonts/OFL-Onest.txt;
+
+  home.sessionVariables.VICINAE_OVERRIDES = "${./conf/vicinae/config.json}";
 
   xdg.configFile = {
     "ghostty/config.ghostty" = {
@@ -10,8 +16,6 @@
     };
 
     "tmux/tmux.conf".source = ./conf/tmux/tmux.conf;
-    "wofi/config".source = ./conf/wofi/config;
-    "wofi/style.css".source = ./conf/wofi/style.css;
 
     "nvim".source = ./conf/nvim;
   };
@@ -30,4 +34,8 @@
         (f: "$DRY_RUN_CMD install -D -m 644 ${./conf/hypr/${f}} \"$HOME/.config/hypr/${f}\"")
         hyprFiles
     );
+
+  home.activation.refreshVicinaeFonts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    $DRY_RUN_CMD ${pkgs.fontconfig}/bin/fc-cache -f "$HOME/.local/share/fonts/vicinae"
+  '';
 }
