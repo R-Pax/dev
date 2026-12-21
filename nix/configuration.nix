@@ -366,6 +366,7 @@ in {
     rustc
     gcc
     waybar
+    quickshell
     grim
     slurp
     wl-clipboard

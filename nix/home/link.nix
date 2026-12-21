@@ -6,6 +6,8 @@
   home.file.".local/share/fonts/vicinae/OFL-Poly.txt".source = ./conf/fonts/OFL-Poly.txt;
   home.file.".local/share/fonts/vicinae/Onest-Variable.ttf".source = ./conf/fonts/Onest-Variable.ttf;
   home.file.".local/share/fonts/vicinae/OFL-Onest.txt".source = ./conf/fonts/OFL-Onest.txt;
+  home.file.".local/share/fonts/vicinae/AdventPro-Variable.ttf".source = ./conf/fonts/AdventPro-Variable.ttf;
+  home.file.".local/share/fonts/vicinae/OFL-AdventPro.txt".source = ./conf/fonts/OFL-AdventPro.txt;
 
   home.sessionVariables.VICINAE_OVERRIDES = "${./conf/vicinae/config.json}";
 
@@ -16,6 +18,8 @@
     };
 
     "tmux/tmux.conf".source = ./conf/tmux/tmux.conf;
+
+    "quickshell/pond-clock".source = ./conf/quickshell/pond-clock;
 
     "nvim".source = ./conf/nvim;
   };
