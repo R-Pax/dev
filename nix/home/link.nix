@@ -23,6 +23,7 @@
           "hyprland.lua"
           "hyprpaper.conf"
           "catalina.jpg"
+          "patrickShaun.jpg"
         ];
       in
       lib.concatMapStringsSep "\n"
