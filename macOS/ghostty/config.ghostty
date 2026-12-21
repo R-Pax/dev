@@ -18,40 +18,28 @@ keybind = cmd+n=new_window
 # Cmd+S writes in nvim
 keybind = cmd+s=text:\x1b[25~
 
-foreground = #cdd6f4
-background = #0d1117
+palette = 0=#090618
+palette = 1=#c34043
+palette = 2=#76946a
+palette = 3=#c0a36e
+palette = 4=#7e9cd8
+palette = 5=#957fb8
+palette = 6=#6a9589
+palette = 7=#c8c093
+palette = 8=#727169
+palette = 9=#e82424
+palette = 10=#98bb6c
+palette = 11=#e6c384
+palette = 12=#7fb4ca
+palette = 13=#938aa9
+palette = 14=#7aa89f
+palette = 15=#dcd7ba
 
-# black
-palette = 0=#333333
-palette = 8=#737373
+background = #1f1f28
+foreground = #dcd7ba
 
-# red
-palette = 1=#ff6166
-palette = 9=#ff8559
-
-# green
-palette = 2=#45d483
-palette = 10=#7ee2a8
-
-# yellow
-palette = 3=#f5a524
-palette = 11=#ffc96b
-
-# blue
-palette = 4=#52a8ff
-palette = 12=#8ec5ff
-
-# magenta
-palette = 5=#c472fb
-palette = 13=d9a6fd
-
-# cyan
-palette = 6=#0ac7b4
-palette = 14=#5fe0d0
-
-# white
-palette = 7=#d4d4d4
-palette = 15=#ffffff
+selection-foreground = #c8c093
+selection-background = #2d4f67
 
 # hide the macOS default title bar
 macos-titlebar-style = hidden
