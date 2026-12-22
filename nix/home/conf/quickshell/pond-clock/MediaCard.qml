@@ -1,12 +1,13 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
 
 Rectangle {
   id: mediaCard
   width: 156
-  height: hasPlayer ? 64 : 0
+  height: hasPlayer ? 92 : 0
   visible: hasPlayer
   radius: 12
   color: hover.hovered ? cardHoverFill : cardFill
@@ -77,6 +78,11 @@ Rectangle {
   readonly property bool canNext: player?.canGoNext ?? false
   readonly property bool canPrevious: player?.canGoPrevious ?? false
   readonly property bool showControls: hover.hovered || controlsHover.hovered
+  readonly property bool canAdjustVolume: player !== null && player.volumeSupported
+  readonly property real audioVolume: canAdjustVolume
+      ? Math.max(0, Math.min(1, player.volume)) : 0
+  readonly property bool showVolumeSlider: canAdjustVolume
+      && (hover.hovered || volumeSlider.hovered || volumeSlider.pressed)
   readonly property url playPauseIconSource: Qt.resolvedUrl(
       isPlaying ? "assets/media/pause.svg" : "assets/media/play.svg")
   readonly property url playPauseHoverIconSource: Qt.resolvedUrl(
@@ -84,6 +90,12 @@ Rectangle {
 
   function clean(value) {
     return String(value || "").replace(/[\r\n]+/g, " ").trim();
+  }
+
+  function setAudioVolume(value) {
+    if (!canAdjustVolume)
+      return;
+    player.volume = Math.max(0, Math.min(1, value));
   }
 
   function cacheMetadata() {
@@ -277,6 +289,111 @@ Rectangle {
           hoverIconSource: Qt.resolvedUrl("assets/media/next-hover.svg")
           available: mediaCard.canNext
           onClicked: mediaCard.next()
+        }
+      }
+    }
+
+    Equalizer {
+      x: 12
+      y: 56
+      width: 132
+      height: 28
+      visible: !mediaCard.showVolumeSlider
+    }
+
+    VolumeSlider {
+      id: volumeSlider
+      x: 12
+      y: 56
+      width: 132
+      height: 28
+      visible: mediaCard.showVolumeSlider
+      interactive: mediaCard.canAdjustVolume
+      value: mediaCard.audioVolume
+      foreground: mediaCard.foreground
+      onVolumeChanged: function(value) {
+        mediaCard.setAudioVolume(value);
+      }
+    }
+  }
+
+  component Equalizer: Item {
+    id: equalizer
+    property bool active: mediaCard.isPlaying
+    property color barColor: mediaCard.foreground
+    property bool analyzerDisabled: false
+    readonly property string configPath: Quickshell.env("HOME")
+        + "/.config/quickshell/pond-clock/assets/cava.conf"
+
+    ListModel { id: levels }
+
+    Component.onCompleted: {
+      for (var i = 0; i < 20; i++)
+        levels.append({ level: 0.08 });
+    }
+
+    function receiveFrame(line) {
+      const parts = String(line || "").trim().split(";");
+      if (parts.length < 20 || levels.count !== 20)
+        return;
+
+      // Mirror the spectrum: bass at the outer edges, highs in the center.
+      // Average adjacent cava bins so both sides of each pair match.
+      for (var i = 0; i < 20; i++) {
+        const pair = Math.min(i, 19 - i);
+        const first = parseInt(parts[pair * 2], 10);
+        const second = parseInt(parts[pair * 2 + 1], 10);
+        const value = ((isNaN(first) ? 0 : first)
+            + (isNaN(second) ? 0 : second)) / 2;
+        const level = Math.max(0.08, Math.min(1.0, Math.pow(value / 100.0, 0.85)));
+        levels.setProperty(i, "level", level);
+      }
+    }
+
+    Process {
+      id: analyzer
+      running: equalizer.active && mediaCard.hasPlayer && !equalizer.analyzerDisabled
+      command: [ "cava", "-p", equalizer.configPath ]
+      stdout: SplitParser {
+        onRead: line => equalizer.receiveFrame(line)
+      }
+      onExited: function(exitCode) {
+        if (equalizer.active && mediaCard.hasPlayer) {
+          equalizer.analyzerDisabled = true;
+          analyzerRetry.restart();
+        }
+      }
+    }
+
+    Timer {
+      id: analyzerRetry
+      interval: 2000
+      repeat: false
+      onTriggered: equalizer.analyzerDisabled = false
+    }
+
+    Row {
+      anchors.centerIn: parent
+      spacing: 3
+
+      Repeater {
+        model: levels
+
+        Item {
+          required property real level
+          width: 3
+          height: equalizer.height
+
+          Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: parent.width
+            height: Math.max(3, parent.height * parent.level)
+            radius: width / 2
+            color: equalizer.barColor
+            opacity: 0.35 + parent.level * 0.65
+
+          }
         }
       }
     }

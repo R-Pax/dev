@@ -359,6 +359,7 @@ in {
     zsh
     tmux
     ffmpeg
+    cava
     docker
     helium
     signal
