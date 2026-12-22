@@ -33,17 +33,179 @@ Rectangle {
       || shairportPlayers[0] || null
   readonly property string title: clean(player?.trackTitle)
   readonly property string identity: player ? clean(player.identity) : ""
-  readonly property string displayTitle: title !== "" ? title
-      : identity !== "" ? identity : "Unknown track"
   readonly property string subtitle: player ? [clean(player.trackAlbum),
       clean(player.trackArtist)].filter(text => text !== "").join(" • ") : ""
   readonly property string artUrl: player?.trackArtUrl ?? ""
-  readonly property bool isPlaying: player ? player.isPlaying : false
+
+  // Shairport Sync can clear metadata for a couple of seconds while resuming.
+  // Keep the last snapshot only during an active playback transition.
+  property var cachedPlayer: null
+  property string cachedTitle: ""
+  property string cachedSubtitle: ""
+  property string cachedArtUrl: ""
+  readonly property bool retainMetadata: actualPlaying
+      || requestedPlayback != -1 || inFlightPlayback != -1
+  readonly property bool cachedMetadataAvailable: cachedPlayer === player
+      && (cachedTitle !== "" || cachedSubtitle !== "" || cachedArtUrl !== "")
+  readonly property string displayTitle: title !== "" ? title
+      : retainMetadata && cachedMetadataAvailable ? cachedTitle
+      : identity !== "" ? identity : "Unknown track"
+  readonly property string displaySubtitle: subtitle !== "" ? subtitle
+      : retainMetadata && cachedMetadataAvailable ? cachedSubtitle : ""
+  readonly property string displayArtUrl: artUrl !== "" ? artUrl
+      : retainMetadata && cachedMetadataAvailable ? cachedArtUrl : ""
+
+  // AirPlay 2 can keep buffered audio playing after the source pauses. Keep the
+  // requested state in the UI, but wait for MPRIS to catch up before reversing.
+  // Quickshell ignores play()/pause() when the requested state already matches
+  // its cached MPRIS state, so sending Play during the drain would be a no-op.
+  property int requestedPlayback: -1 // -1 follows MPRIS, 0 pauses, 1 plays
+  property int inFlightPlayback: -1
+  property bool playSentWhilePaused: false
+  readonly property bool actualPlaying: player ? player.isPlaying : false
+  readonly property bool playbackPaused: player
+      && player.playbackState == MprisPlaybackState.Paused
+  readonly property bool playbackStopped: player
+      && player.playbackState == MprisPlaybackState.Stopped
+  readonly property bool isPlaying: requestedPlayback == 0 ? false
+      : requestedPlayback == 1 ? true : actualPlaying
   readonly property bool hasPlayer: player !== null
-      && (title !== "" || clean(player.trackArtist) !== "" || artUrl !== "")
+      && (title !== "" || subtitle !== "" || artUrl !== ""
+          || (retainMetadata && cachedMetadataAvailable))
+  readonly property bool canPlayPause: player
+      ? (isPlaying ? player.canPause : player.canPlay) : false
+  readonly property bool canNext: player?.canGoNext ?? false
+  readonly property bool canPrevious: player?.canGoPrevious ?? false
+  readonly property bool showControls: hover.hovered || controlsHover.hovered
+  readonly property url playPauseIconSource: Qt.resolvedUrl(
+      isPlaying ? "assets/media/pause.svg" : "assets/media/play.svg")
+  readonly property url playPauseHoverIconSource: Qt.resolvedUrl(
+      isPlaying ? "assets/media/pause.svg" : "assets/media/play-hover.svg")
 
   function clean(value) {
     return String(value || "").replace(/[\r\n]+/g, " ").trim();
+  }
+
+  function cacheMetadata() {
+    if (!player || (title === "" && subtitle === "" && artUrl === ""))
+      return;
+    if (title !== "") cachedTitle = title;
+    if (subtitle !== "") cachedSubtitle = subtitle;
+    if (artUrl !== "") cachedArtUrl = artUrl;
+    cachedPlayer = player;
+  }
+
+  onPlayerChanged: cacheMetadata()
+  onTitleChanged: cacheMetadata()
+  onSubtitleChanged: cacheMetadata()
+  onArtUrlChanged: cacheMetadata()
+  Component.onCompleted: cacheMetadata()
+
+  function syncPlayback() {
+    if (!player) {
+      requestedPlayback = -1;
+      inFlightPlayback = -1;
+      playSentWhilePaused = false;
+      return;
+    }
+    if (requestedPlayback == -1) {
+      inFlightPlayback = -1;
+      playSentWhilePaused = false;
+      return;
+    }
+
+    // Wait for the command already sent to reach its resulting state. If the
+    // user reverses the request during the drain, send the new command only
+    // after that transition; otherwise Quickshell can silently ignore it.
+    if (inFlightPlayback != -1) {
+      if (actualPlaying == (inFlightPlayback == 1)) {
+        inFlightPlayback = -1;
+        playSentWhilePaused = false;
+      } else if (inFlightPlayback == 1 && requestedPlayback == 1
+          && playSentWhilePaused && playbackStopped) {
+        // Some sources tear down a paused session instead of honoring Play.
+        // Retry once from Stopped rather than waiting forever for Playing.
+        inFlightPlayback = -1;
+        playSentWhilePaused = false;
+      } else {
+        return;
+      }
+    }
+
+    const wantsPlaying = requestedPlayback == 1;
+    if (actualPlaying == wantsPlaying) {
+      requestedPlayback = -1;
+      playSentWhilePaused = false;
+      return;
+    }
+
+    if (wantsPlaying) {
+      if (!player.canPlay) {
+        requestedPlayback = -1;
+        return;
+      }
+      playSentWhilePaused = playbackPaused;
+      inFlightPlayback = 1;
+      player.play();
+    } else {
+      if (!player.canPause) {
+        requestedPlayback = -1;
+        return;
+      }
+      playSentWhilePaused = false;
+      inFlightPlayback = 0;
+      player.pause();
+    }
+  }
+
+  function playPause() {
+    if (!player) return;
+    requestedPlayback = isPlaying ? 0 : 1;
+    syncPlayback();
+  }
+
+  Connections {
+    target: mediaCard.player
+    function onIsPlayingChanged() {
+      mediaCard.syncPlayback();
+    }
+    function onPlaybackStateChanged() {
+      mediaCard.syncPlayback();
+    }
+  }
+
+  Timer {
+    id: playbackSyncTimer
+    interval: 100
+    repeat: true
+    running: mediaCard.requestedPlayback != -1 || mediaCard.inFlightPlayback != -1
+    onTriggered: mediaCard.syncPlayback()
+  }
+
+  Timer {
+    id: playbackTimeoutTimer
+    interval: 15000
+    repeat: false
+    onTriggered: {
+      mediaCard.requestedPlayback = -1;
+      mediaCard.inFlightPlayback = -1;
+      mediaCard.playSentWhilePaused = false;
+    }
+  }
+
+  onRequestedPlaybackChanged: {
+    if (requestedPlayback == -1)
+      playbackTimeoutTimer.stop();
+    else
+      playbackTimeoutTimer.restart();
+  }
+
+  function next() {
+    if (canNext) player.next();
+  }
+
+  function previous() {
+    if (canPrevious) player.previous();
   }
 
   HoverHandler { id: hover }
@@ -61,14 +223,19 @@ Rectangle {
     }
 
     Item {
+      id: metadataArea
       x: 60
       y: 12
       width: 84
       height: 38
       clip: true
 
+      HoverHandler { id: controlsHover }
+
       Column {
         width: 84
+        visible: !mediaCard.showControls
+
         MarqueeText {
           width: parent.width
           height: 19
@@ -80,12 +247,75 @@ Rectangle {
         MarqueeText {
           width: parent.width
           height: 19
-          text: mediaCard.subtitle
+          text: mediaCard.displaySubtitle
           textColor: Qt.rgba(0.973, 0.976, 0.976, 0.5)
           fontWeight: Font.Normal
           playing: mediaCard.isPlaying
         }
       }
+
+      Row {
+        anchors.centerIn: parent
+        spacing: 4
+        visible: mediaCard.showControls
+
+        ControlButton {
+          iconSource: Qt.resolvedUrl("assets/media/previous.svg")
+          hoverIconSource: Qt.resolvedUrl("assets/media/previous-hover.svg")
+          available: mediaCard.canPrevious
+          onClicked: mediaCard.previous()
+        }
+        ControlButton {
+          iconSource: mediaCard.playPauseIconSource
+          hoverIconSource: mediaCard.playPauseHoverIconSource
+          restingOpacity: mediaCard.isPlaying ? 0.5 : 1.0
+          available: mediaCard.canPlayPause
+          onClicked: mediaCard.playPause()
+        }
+        ControlButton {
+          iconSource: Qt.resolvedUrl("assets/media/next.svg")
+          hoverIconSource: Qt.resolvedUrl("assets/media/next-hover.svg")
+          available: mediaCard.canNext
+          onClicked: mediaCard.next()
+        }
+      }
+    }
+  }
+
+  component ControlButton: Item {
+    id: button
+    property url iconSource
+    property url hoverIconSource: iconSource
+    property real restingOpacity: 1.0
+    property bool available: true
+    signal clicked
+
+    readonly property bool hovered: pointer.containsMouse
+    implicitWidth: 20
+    implicitHeight: 20
+    width: 20
+    height: 20
+
+    Image {
+      anchors.fill: parent
+      source: button.hovered ? button.hoverIconSource : button.iconSource
+      sourceSize: Qt.size(40, 40)
+      fillMode: Image.PreserveAspectFit
+      smooth: true
+      antialiasing: true
+      opacity: button.available
+          ? (button.hovered ? 1.0 : button.restingOpacity) : 0.35
+    }
+
+    MouseArea {
+      id: pointer
+      anchors.fill: parent
+      anchors.margins: -4
+      enabled: button.available
+      hoverEnabled: true
+      acceptedButtons: Qt.LeftButton
+      cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+      onClicked: button.clicked()
     }
   }
 
@@ -98,7 +328,7 @@ Rectangle {
 
     Image {
       anchors.fill: parent
-      source: mediaCard.artUrl
+      source: mediaCard.displayArtUrl
       sourceSize: Qt.size(80, 80)
       fillMode: Image.PreserveAspectCrop
       asynchronous: true
