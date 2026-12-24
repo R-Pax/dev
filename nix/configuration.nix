@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, vicinae, ... }:
 
 let
   kernelRelease = "7.3.0-544.gravity.fc44.aarch64+16k";
@@ -83,6 +83,9 @@ let
   # Create the NixOS package set for this kernel.
   kernelPackages = pkgs.linuxKernel.packagesFor kernel;
 
+  # AirPlay 2 remote control requires the newer Shairport Sync/NQPTP pair.
+  airplayPkgs = inputs.nixpkgsUnstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+
   # Include the vendor firmware required by the M4 hardware.
   vendorFirmware = pkgs.runCommand "gravity-m4-vendor-firmware" { } ''
     mkdir -p "$out/lib/firmware"
@@ -94,7 +97,12 @@ let
   signal = pkgs.callPackage ./applications/signal.nix { };
 
 in {
-  imports = [ ./applications/nym.nix ];
+  imports = [ ./applications/nym.nix ./boot.nix ];
+
+  programs.vicinae.input-server = {
+    enable = true;
+    package = vicinae;
+  };
 
   nixpkgs.hostPlatform = "aarch64-linux";
   system.stateVersion = "26.05";
@@ -214,7 +222,8 @@ in {
   # Use the device tree supplied by Gravity.
   hardware.deviceTree.enable = false;
 
-  # Keep the existing bootloader; do not install another one.
+  # The Gravity installer owns the ESP-side chain, boot.nix stages the
+  # kernel, initrd and native GRUB entry on each switch.
   boot.loader.grub.enable = false;
   boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = false;
@@ -303,7 +312,7 @@ in {
         };
       '';
 
-      shairportPackage = pkgs.shairport-sync.override {
+      shairportPackage = airplayPkgs.shairport-sync.override {
         enableAirplay2 = true;
       };
     in {
@@ -325,7 +334,7 @@ in {
     after = [ "network.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.nqptp}/bin/nqptp";
+      ExecStart = "${airplayPkgs.nqptp}/bin/nqptp";
       Restart = "on-failure";
       RestartSec = "5s";
     };
@@ -350,6 +359,7 @@ in {
     zsh
     tmux
     ffmpeg
+    cava
     docker
     helium
     signal
@@ -360,7 +370,7 @@ in {
     rustc
     gcc
     waybar
-    wofi
+    quickshell
     grim
     slurp
     wl-clipboard
@@ -370,7 +380,7 @@ in {
     hyprpaper
     playerctl
     uxplay
-  ];
+  ] ++ [ vicinae ];
 
   # Enable flakes and the new Nix command.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

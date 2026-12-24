@@ -1,0 +1,25 @@
+diff --git a/src/server/src/ui/qml/launcher/PanelAlertDialog.qml b/src/server/src/ui/qml/launcher/PanelAlertDialog.qml
+--- a/src/server/src/ui/qml/launcher/PanelAlertDialog.qml
++++ b/src/server/src/ui/qml/launcher/PanelAlertDialog.qml
+@@ -104,2 +104,2 @@
+-        font.family: "Pond Gramercy"
+-        font.styleName: "Book"
++        font.family: "Poly"
++        font.styleName: "Regular"
+diff --git a/src/server/src/ui/qml/launcher/SearchBar.qml b/src/server/src/ui/qml/launcher/SearchBar.qml
+--- a/src/server/src/ui/qml/launcher/SearchBar.qml
++++ b/src/server/src/ui/qml/launcher/SearchBar.qml
+@@ -85 +85 @@
+-                font.family: root.hasCompactChrome ? "Pond Gramercy" : Theme.fontFamily
++                font.family: root.hasCompactChrome ? "Poly" : Theme.fontFamily
+@@ -87 +87 @@
+-                font.styleName: root.hasCompactChrome ? "Book" : ""
++                font.styleName: root.hasCompactChrome ? "Regular" : ""
+diff --git a/src/server/src/ui/qml/views/RootSearchList.qml b/src/server/src/ui/qml/views/RootSearchList.qml
+--- a/src/server/src/ui/qml/views/RootSearchList.qml
++++ b/src/server/src/ui/qml/views/RootSearchList.qml
+@@ -55,2 +55,2 @@
+-                    font.family: "Pond Gramercy"
+-                    font.styleName: "Book"
++                    font.family: "Poly"
++                    font.styleName: "Regular"

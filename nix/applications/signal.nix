@@ -2,10 +2,10 @@
 
 let
   pname = "signal-desktop-beta";
-  version = "8.37.0-beta.1";
+  version = "8.40.0-beta.4";
   src = fetchurl {
     url = "https://updates.signal.org/desktop/signal-desktop-beta_arm64.AppImage";
-    hash = "sha256-5eGLSamvHtx2zzwJJyh7jZg1zM9yR3vr75A3v1EktFU=";
+    hash = "sha256-7WcaoqTZa+ieASipulesCniKN1I9QjjHCUb6ras/evg=";
   };
 in
 appimageTools.wrapType2 {

@@ -1,0 +1,6 @@
+// Nix-managed Vicinae overrides, loaded through VICINAE_OVERRIDES.
+{
+  "launcher_window": {
+    "opacity": 1
+  }
+}
