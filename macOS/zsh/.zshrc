@@ -1,9 +1,11 @@
 export PATH="$HOME/Library/Python/3.9/bin:$PATH"
 export PATH="/opt/homebrew/opt/avr-gcc@8/bin:$PATH"
 export PATH="/opt/homebrew/opt/arm-none-eabi-gcc@8/bin:$PATH" export PATH="/opt/homebrew/opt/arm-none-eabi-binutils/bin:$PATH"
+export PATH="/Users/pax/.local/bin:$PATH"
 
-# Python alias
+# aliases
 alias py="python3"
+alias neofetch="fastfetch"
 
 # Pad bottom of the terminal window
 precmd() {
