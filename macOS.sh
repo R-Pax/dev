@@ -77,6 +77,9 @@ defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
 defaults write NSGlobalDomain AppleMenuBarFontSize -string large
 echo "Big menu bar"
 
+# Hide menu bar labels
+defaults -container com\.apple.MenuBar write com\.apple.MenuBar MenuBarShowMenuItemsOnHover -bool true
+
 # Mouse
 defaults write NSGlobalDomain com.apple.mouse.linear -int 1
 defaults write NSGlobalDomain com.apple.mouse.scaling -float 0.5
