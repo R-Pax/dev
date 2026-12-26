@@ -3,8 +3,11 @@
 let
   kernelRelease = "7.3.0-544.gravity.fc44.aarch64+16k";
 
+  # Prebuilt kernel inputs supplied by gravity-nix-generated NixOS installs.
+  gravityAssets = inputs.gravityAssets.outPath;
+
   # Read the configuration of the prebuilt Gravity kernel.
-  kernelConfigLines = lib.splitString "\n" (builtins.readFile ./assets/kernel.config);
+  kernelConfigLines = lib.splitString "\n" (builtins.readFile (gravityAssets + "/kernel.config"));
   kernelConfigEntries = lib.concatMap (line:
     let
       enabled = builtins.match "CONFIG_([A-Za-z0-9_]+)=(.*)" line;
@@ -44,9 +47,9 @@ let
 
     installPhase = ''
       mkdir -p "$out/lib/firmware"
-      install -m 0644 ${./assets/vmlinuz} "$out/Image"
+      install -m 0644 ${gravityAssets + "/vmlinuz"} "$out/Image"
       mkdir -p "$modules/lib/modules/${kernelRelease}"
-      cp -a ${./assets/modules}/. "$modules/lib/modules/${kernelRelease}/"
+      cp -a ${gravityAssets + "/modules"}/. "$modules/lib/modules/${kernelRelease}/"
       test -s "$modules/lib/modules/${kernelRelease}/modules.dep"
       # Provide the directory expected by NixOS; no kernel headers are needed.
       mkdir -p "$dev/lib/modules/${kernelRelease}/build"
@@ -58,7 +61,7 @@ let
       # Expose the original kernel configuration for NixOS compatibility.
       features = { };
       config = kernelConfig;
-      configfile = ./assets/kernel.config;
+      configfile = gravityAssets + "/kernel.config";
     };
 
     meta.platforms = [ "aarch64-linux" ];
@@ -73,7 +76,7 @@ let
     target = "Image";
     features = { };
     config = kernelConfig;
-    configfile = ./assets/kernel.config;
+    configfile = gravityAssets + "/kernel.config";
     commonMakeFlags = [ ];
     kernelOlder = version: lib.versionOlder kernelBase.version version;
     kernelAtLeast = version: lib.versionAtLeast kernelBase.version version;
@@ -89,7 +92,7 @@ let
   # Include the vendor firmware required by the M4 hardware.
   vendorFirmware = pkgs.runCommand "gravity-m4-vendor-firmware" { } ''
     mkdir -p "$out/lib/firmware"
-    cp -a ${./assets/firmware/vendor} "$out/lib/firmware/vendor"
+    cp -a ${gravityAssets + "/firmware/vendor"} "$out/lib/firmware/vendor"
     test -f "$out/lib/firmware/vendor/.vendorfw.manifest"
   '';
   helium = pkgs.callPackage ./applications/helium.nix { };
@@ -131,7 +134,7 @@ in {
       # Remove when nixpkgs ships aquamarine containing #406 with a matching hyprland.
       # I know I'll forget lol
       aquamarine = prev.aquamarine.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [ ./assets/aquamarine-0.11.0-hdmi.patch ];
+        patches = (old.patches or [ ]) ++ [ ./patches/aquamarine-0.11.0-hdmi.patch ];
       });
     })
   ];

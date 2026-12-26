@@ -21,6 +21,19 @@
         "type": "github"
       }
     },
+    "gravityAssets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797541961,
+        "narHash": "sha256-unwTlTQCBhQLv4PvE9Sg5J4VpLv9UKf1E72qlbOY0ng=",
+        "path": "/etc/nixos/assets",
+        "type": "path"
+      },
+      "original": {
+        "path": "/etc/nixos/assets",
+        "type": "path"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -131,6 +144,7 @@
     "root": {
       "inputs": {
         "firn": "firn",
+        "gravityAssets": "gravityAssets",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgsUnstable": "nixpkgsUnstable",

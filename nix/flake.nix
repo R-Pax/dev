@@ -15,6 +15,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Prebuilt kernel inputs from gravity-nix-generated NixOS installations.
+    gravityAssets = {
+      url = "path:/etc/nixos/assets";
+      flake = false;
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";

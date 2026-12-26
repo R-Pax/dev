@@ -1,0 +1,2 @@
+# Kernel assets are supplied by /etc/nixos/assets, not committed here.
+/nix/assets/
