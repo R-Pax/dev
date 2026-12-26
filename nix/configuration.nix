@@ -89,18 +89,16 @@ let
   # AirPlay 2 remote control requires the newer Shairport Sync/NQPTP pair.
   airplayPkgs = inputs.nixpkgsUnstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
-  # Include the vendor firmware required by the M4 hardware.
-  vendorFirmware = pkgs.runCommand "gravity-m4-vendor-firmware" { } ''
-    mkdir -p "$out/lib/firmware"
-    cp -a ${gravityAssets + "/firmware/vendor"} "$out/lib/firmware/vendor"
-    test -f "$out/lib/firmware/vendor/.vendorfw.manifest"
-  '';
   helium = pkgs.callPackage ./applications/helium.nix { };
   vesktop = pkgs.callPackage ./applications/vesktop.nix { };
   signal = pkgs.callPackage ./applications/signal.nix { };
 
 in {
-  imports = [ ./applications/nym.nix ./boot.nix ];
+  imports = [
+    ./applications/nym.nix
+    ./boot.nix
+    ./modules/firmware
+  ];
 
   programs.vicinae.input-server = {
     enable = true;
@@ -210,7 +208,8 @@ in {
   system.boot.loader.initrdFile = "initrd";
   boot.kernelParams = [ "rootwait" "idle=nop" "arm64.nowfxt" ];
 
-  # Use the kernel's built-in drivers and vendor firmware in the initrd.
+  # Use the kernel's built-in drivers. The firmware module loads vendor
+  # firmware from the ESP during initrd.
   boot.initrd.enable = true;
   boot.initrd.systemd.enable = true;
   boot.initrd.systemd.emergencyAccess = true;
@@ -218,9 +217,11 @@ in {
   boot.initrd.availableKernelModules = [ ];
   boot.initrd.kernelModules = [ ];
   boot.initrd.compressor = "zstd";
-  boot.initrd.extraFirmwarePaths = [ "vendor" ];
-  hardware.enableRedistributableFirmware = true;
-  hardware.firmware = [ vendorFirmware ];
+  hardware.enableRedistributableFirmware = false;
+  hardware.gravity.firmware = {
+    loadFromEsp = true;
+    update.enable = false;
+  };
 
   # Use the device tree supplied by Gravity.
   hardware.deviceTree.enable = false;
