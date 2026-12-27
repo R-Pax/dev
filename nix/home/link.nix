@@ -20,6 +20,9 @@
 
     "tmux/tmux.conf".source = ./conf/tmux/tmux.conf;
 
+    "fastfetch/config.jsonc".source = ./conf/fastfetch/config.jsonc;
+    "fastfetch/snezhnaya.txt".source = ./conf/fastfetch/snezhnaya.txt;
+
     "quickshell/pond-clock".source = ./conf/quickshell/pond-clock;
 
     "nvim".source = ./conf/nvim;
