@@ -36,6 +36,7 @@
           "hyprpaper.conf"
           "catalina.jpg"
           "patrickShaun.jpg"
+          "beach.jpg"
         ];
       in
       lib.concatMapStringsSep "\n"
