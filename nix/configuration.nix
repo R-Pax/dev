@@ -98,6 +98,7 @@ in {
     ./applications/nym.nix
     ./boot.nix
     ./modules/firmware
+    ./modules/beatdropd.nix
   ];
 
   programs.vicinae.input-server = {

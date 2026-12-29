@@ -21,6 +21,13 @@
       flake = false;
     };
 
+    # Source-only input for the reviewed Gravity audio packages. Do not import
+    # gravity-nix's full hardware module or its unstable flake inputs.
+    gravityNix = {
+      url = "github:Youwes09/gravity-nix/fe26880e3e3e4d69740cb8f2093fa5b45ba62a40";
+      flake = false;
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";

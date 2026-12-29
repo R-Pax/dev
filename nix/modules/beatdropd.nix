@@ -45,10 +45,14 @@ in
   systemd = {
     packages = [ beatdropd ];
     services = {
+      beatdropd.wantedBy = [ "multi-user.target" ];
+      beatdropd-setup.wantedBy = [ "multi-user.target" ];
+      beatdropd-setup-online.wantedBy = [ "multi-user.target" ];
       pipewire.environment = ucmEnvironment;
       wireplumber.environment = ucmEnvironment;
     };
     user.services = {
+      beatdropd-pipewire.wantedBy = [ "pipewire.service" ];
       pipewire.environment = ucmEnvironment;
       wireplumber.environment = ucmEnvironment;
     };
@@ -65,6 +69,4 @@ in
     groups.beatdropd = { };
   };
 
-  # Test variant: unit files are installed but not enabled. After activation,
-  # start them manually with runtime-only zero-volume overrides.
 }
