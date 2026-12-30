@@ -92,6 +92,7 @@ let
   helium = pkgs.callPackage ./applications/helium.nix { };
   vesktop = pkgs.callPackage ./applications/vesktop.nix { };
   signal = pkgs.callPackage ./applications/signal.nix { };
+  openlogi = inputs.openlogi.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
 in {
   imports = [
@@ -385,7 +386,10 @@ in {
     hyprpaper
     playerctl
     uxplay
-  ] ++ [ vicinae ];
+  ] ++ [ vicinae openlogi ];
+
+  # Install OpenLogi's udev rules for HID device access.
+  services.udev.packages = [ openlogi ];
 
   # Enable flakes and the new Nix command.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

@@ -33,6 +33,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Logitech device GUI, background agent, and NixOS integration.
+    openlogi = {
+      url = "github:AprilNEA/OpenLogi?dir=packaging";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Pinned launcher fork with the reviewed UI changes.
     vicinae = {
       url = "github:bflycomputer/vicinae/aec564e698ec4ef1cd74bf6e352d58cac0eba140";
