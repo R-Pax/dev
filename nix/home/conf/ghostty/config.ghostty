@@ -3,6 +3,7 @@ confirm-close-surface = false
 # Font size in pixels
 font-size = 24
 font-family = GeistMono Nerd Font Mono
+font-family-italic = Geist Mono
 
 shell-integration = zsh
 

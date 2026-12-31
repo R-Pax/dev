@@ -1,7 +1,8 @@
 { lib, pkgs, ... }:
 
 {
-  home.file.".zshrc".source = ./conf/zsh/.zshrc;
+  imports = [ ./zsh.nix ];
+
   home.file.".gitconfig".source = ./conf/git/.gitconfig;
   home.file.".local/share/fonts/vicinae/Poly-Regular.ttf".source = ./conf/fonts/Poly-Regular.ttf;
   home.file.".local/share/fonts/vicinae/OFL-Poly.txt".source = ./conf/fonts/OFL-Poly.txt;

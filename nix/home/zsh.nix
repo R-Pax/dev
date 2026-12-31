@@ -18,8 +18,29 @@
           exec tmux attach-session -t "$session"
       }
 
-      # Prompt
-      PROMPT='%F{yellow}%f $ '
+      # Show the current directory above the prompt until typing starts.
+      typeset -g _cwd_prompt_typing=0
+      _cwd_prompt_full=$'%{\e[3m%}%F{#7d7d7d}  %~%f%{\e[23m%}\n%F{yellow}%f $ '
+      _cwd_prompt_brief='%F{yellow}%f $ '
+      PROMPT="$_cwd_prompt_full"
+
+      _cwd_prompt_precmd() {
+        PROMPT="$_cwd_prompt_full"
+        _cwd_prompt_typing=0
+      }
+      precmd_functions+=( _cwd_prompt_precmd )
+
+      _cwd_prompt_redraw() {
+        if [[ -n $BUFFER ]] && (( ! _cwd_prompt_typing )); then
+          _cwd_prompt_typing=1
+          PROMPT="$_cwd_prompt_brief"
+          zle .reset-prompt
+        fi
+        return 0
+      }
+
+      autoload -Uz add-zle-hook-widget
+      add-zle-hook-widget zle-line-pre-redraw _cwd_prompt_redraw
 
       # Git status right prompt
       autoload -Uz vcs_info

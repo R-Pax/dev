@@ -349,6 +349,7 @@ in {
   # Install Geist Mono Nerd Font
   fonts.packages = with pkgs; [
     nerd-fonts.geist-mono
+    geist-font
   ];
 
   # Make Geist Mono the system-wide default monospace family
