@@ -17,7 +17,6 @@ hl.config({
   startup = {
     exec_once = {
       "hyprpaper",
-      "qs -c pond-clock",
     },
   },
 })
